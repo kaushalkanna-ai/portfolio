@@ -1,9 +1,9 @@
 import React from 'react';
 
-const LoadingScreen = ({ message = 'Initializing...' }) => {
+const LoadingScreen = ({ message = 'Loading' }) => {
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen w-full bg-white dark:bg-slate-900 transition-colors duration-300">
-            <div className="loader-core"></div>
+        <div className="flex flex-col items-center justify-center min-h-[60vh] w-full bg-[var(--bg)]">
+            <div className="loader-core" />
             <p className="loading-text font-mono">
                 {message}
             </p>

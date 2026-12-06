@@ -1,76 +1,83 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import DownloadResumeButton from './DownloadResumeButton';
 import Button from './Button';
 
-const ParticleBackground = lazy(() => import('./ParticleBackground'));
-
-const phrases = [
-    'Senior Engineering & Product Executive',
-    'Architecting Scalable Agentic AI & Cloud Platforms',
-    'Driving AI-Native Product Strategy & Execution',
-    'Scaling High-Velocity Global Engineering Orgs'
-];
-
 const Hero = () => {
-    const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
-        }, 2500);
-
-        return () => clearInterval(interval);
-    }, []);
-
     return (
-        <section className="h-screen w-full flex flex-col justify-center items-center bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white relative overflow-hidden">
-
-            <div className="absolute inset-0 z-0">
-                <Suspense fallback={<div className="w-full h-full bg-gray-50 dark:bg-gray-900" />}>
-                    <ParticleBackground />
-                </Suspense>
+        <section className="relative lg:min-h-[88vh] w-full flex items-center bg-[var(--bg)] text-[var(--text-primary)] overflow-hidden pt-20 pb-16 lg:pt-24 lg:pb-20">
+            {/* Desktop full-bleed optical prism scene blended invisibly into #0b0d14 */}
+            <div className="hidden lg:block absolute inset-0 pointer-events-none select-none">
+                <img
+                    src="/images/hero-prism.webp"
+                    alt="Machined optical glass prism splitting cool white light into a cobalt-blue edge on dark slate"
+                    width="1376"
+                    height="768"
+                    fetchPriority="high"
+                    className="w-full h-full object-cover object-[72%_center] opacity-90"
+                />
+                <div
+                    className="absolute inset-0"
+                    style={{
+                        background:
+                            'linear-gradient(90deg, #0b0d14 0%, rgba(11,13,20,0.92) 34%, rgba(11,13,20,0.32) 62%, rgba(11,13,20,0.2) 100%)'
+                    }}
+                />
+                <div
+                    className="absolute inset-0"
+                    style={{
+                        background:
+                            'linear-gradient(180deg, rgba(11,13,20,0.55) 0%, transparent 22%, transparent 72%, #0b0d14 100%)'
+                    }}
+                />
             </div>
 
-            <div className="absolute inset-0 bg-white/10 dark:bg-gray-900/10 z-0 pointer-events-none" />
-
-            <div className="z-10 text-center px-4 pointer-events-none">
-                <h1 className="hero-title text-6xl md:text-8xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-teal-400 drop-shadow-lg pointer-events-auto">
-                    Kaushal Dontula
-                </h1>
-
-                <div className="hero-subtitle text-xl md:text-2xl text-gray-700 dark:text-gray-100 font-light mb-8 drop-shadow-md pointer-events-auto min-h-[60px] flex items-center justify-center">
-                    <AnimatePresence mode="wait">
-                        <motion.span
-                            key={currentPhraseIndex}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.4 }}
-                            className="inline-block"
-                        >
-                            {phrases[currentPhraseIndex]}
-                        </motion.span>
-                    </AnimatePresence>
+            <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+                {/* Mobile & tablet optical prism stage — full uncropped prism above text, zero overlap */}
+                <div className="lg:hidden relative w-full max-w-lg mx-auto overflow-hidden">
+                    <img
+                        src="/images/hero-prism.webp"
+                        alt="Machined optical glass prism splitting cool white light into a cobalt-blue edge on dark slate"
+                        width="1376"
+                        height="768"
+                        fetchPriority="high"
+                        className="w-full h-auto block"
+                    />
+                    <div
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                            background:
+                                'linear-gradient(180deg, #0b0d14 0%, transparent 18%, transparent 74%, #0b0d14 100%), linear-gradient(90deg, #0b0d14 0%, transparent 12%, transparent 88%, #0b0d14 100%)'
+                        }}
+                    />
                 </div>
 
+                {/* Editorial copy block on pure calm #0b0d14 space */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1, duration: 0.5 }}
-                    className="pointer-events-auto flex flex-col sm:flex-row gap-4 items-center justify-center"
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="lg:col-span-7"
                 >
-                    <Button href="#impact" variant="primary" size="lg">
-                        View My Work
-                    </Button>
-                    <DownloadResumeButton variant="glass" />
-                </motion.div>
-            </div>
+                    <p className="font-mono text-xs text-[var(--text-muted)] mb-3 sm:mb-5 leading-relaxed">
+                        SVP of Engineering &amp; Product · microDrive · Tampa, FL
+                    </p>
 
-            <div className="scroll-indicator absolute bottom-10 z-10 pointer-events-none">
-                <svg className="w-6 h-6 text-gray-700 dark:text-white drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                </svg>
+                    <h1 className="hero-title text-[36px] sm:text-5xl md:text-[64px] font-medium tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)] mb-4 sm:mb-6">
+                        Kaushal Dontula
+                    </h1>
+
+                    <p className="hero-subtitle text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-normal leading-[1.6] max-w-[36rem] mb-7 sm:mb-9">
+                        Senior Engineering &amp; Product Executive designing production AI systems, distributed cloud platforms, and global teams across the US, Europe, and India.
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <Button href="#impact" variant="primary" size="lg" className="w-full sm:w-auto">
+                            View My Work
+                        </Button>
+                        <DownloadResumeButton variant="glass" className="w-full sm:w-auto" />
+                    </div>
+                </motion.div>
             </div>
         </section>
     );

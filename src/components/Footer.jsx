@@ -1,7 +1,7 @@
-import { motion } from 'framer-motion';
+import React from 'react';
 import { Link as ScrollLink } from 'react-scroll';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
-import { Linkedin, ChevronUp } from 'lucide-react';
+import { Linkedin, ArrowUp } from 'lucide-react';
 
 const Footer = () => {
     const location = useLocation();
@@ -22,35 +22,32 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-white/5 pt-16 pb-8 relative overflow-hidden">
-            {/* Background Elements */}
-            <div className="absolute bottom-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl -mr-20 -mb-20" />
-            </div>
-
-            <div className="max-w-6xl mx-auto px-6 md:px-4 relative z-10">
-                <div className="grid md:grid-cols-4 gap-8 md:gap-12 mb-16">
+        <footer className="bg-[var(--bg)] border-t border-[var(--hairline)] pt-12 sm:pt-16 pb-10">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                <div className="grid grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 mb-12 sm:mb-14">
                     {/* Brand Column */}
-                    <div className="md:col-span-2">
-                        <div className="flex items-center gap-2 mb-6">
-                            <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-teal-500">
-                                dontula
-                            </span>
-                            <span className="text-2xl font-bold text-gray-400">/&gt;</span>
+                    <div className="col-span-2 md:col-span-6">
+                        <div className="text-base font-medium text-[var(--text-primary)] mb-3">
+                            dontula
                         </div>
-                        <p className="text-gray-600 dark:text-slate-400 mb-8 max-w-sm leading-relaxed">
-                            Architecting scalable AI & Cloud solutions.
-                            Leading engineering teams and building practical, reliable software products.
+                        <p className="text-sm text-[var(--text-secondary)] mb-6 max-w-sm leading-relaxed">
+                            Architecting scalable AI &amp; Cloud solutions. Leading engineering teams and building practical, reliable software products.
                         </p>
-                        <div className="flex gap-4">
-                            <SocialLink href="https://www.linkedin.com/in/kaushaldontula/" icon={Linkedin} label="LinkedIn" />
-                        </div>
+                        <a
+                            href="https://www.linkedin.com/in/kaushaldontula/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--raised)] transition-colors duration-150"
+                            aria-label="LinkedIn"
+                        >
+                            <Linkedin className="w-4 h-4" strokeWidth={1.5} />
+                        </a>
                     </div>
 
                     {/* Navigation Column */}
-                    <div>
-                        <h3 className="font-bold text-lg mb-6">Navigation</h3>
-                        <ul className="space-y-3">
+                    <div className="col-span-1 md:col-span-3">
+                        <h3 className="text-xs font-mono text-[var(--text-muted)] mb-4">Navigation</h3>
+                        <ul className="space-y-2.5">
                             {footerLinks.map(link => (
                                 <li key={link.name}>
                                     {link.type === 'scroll' ? (
@@ -59,14 +56,14 @@ const Footer = () => {
                                                 to={link.to}
                                                 smooth={true}
                                                 duration={500}
-                                                className="text-gray-600 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer transition-colors block py-1"
+                                                className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors duration-150 block py-0.5"
                                             >
                                                 {link.name}
                                             </ScrollLink>
                                         ) : (
                                             <RouterLink
                                                 to={`/#${link.to}`}
-                                                className="text-gray-600 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer transition-colors block py-1"
+                                                className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 block py-0.5"
                                             >
                                                 {link.name}
                                             </RouterLink>
@@ -74,7 +71,7 @@ const Footer = () => {
                                     ) : (
                                         <RouterLink
                                             to={link.to}
-                                            className="text-gray-600 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400 cursor-pointer transition-colors block py-1"
+                                            className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 block py-0.5"
                                         >
                                             {link.name}
                                         </RouterLink>
@@ -85,53 +82,38 @@ const Footer = () => {
                     </div>
 
                     {/* Status / Location Column */}
-                    <div>
-                        <h3 className="font-bold text-lg mb-6">Status</h3>
-                        <div className="flex items-center gap-2 mb-4">
-                            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                            <span className="text-gray-600 dark:text-slate-400">Open to Engineering Leadership & Product roles</span>
+                    <div className="col-span-1 md:col-span-3">
+                        <h3 className="text-xs font-mono text-[var(--text-muted)] mb-4">Status</h3>
+                        <div className="flex items-start gap-2 mb-3">
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--positive)] shrink-0" />
+                            <span className="text-sm text-[var(--text-secondary)]">
+                                Open to Engineering Leadership &amp; Product roles
+                            </span>
                         </div>
-                        <p className="text-gray-600 dark:text-slate-400 text-sm">
-                            Based in<br />
+                        <p className="text-xs font-mono text-[var(--text-muted)]">
                             Tampa, FL
                         </p>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="pt-8 border-t border-gray-100 dark:border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-sm text-gray-500 dark:text-slate-500 text-center md:text-left">
+                <div className="pt-6 border-t border-[var(--hairline)] flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p className="text-xs text-[var(--text-muted)]">
                         © {new Date().getFullYear()} Kaushal Dontula. All rights reserved.
                     </p>
 
-                    <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
-                        <p className="text-xs text-gray-400 dark:text-slate-600">
-                            Built with React 19 & Tailwind v4
-                        </p>
-                        <button
-                            onClick={scrollToTop}
-                            className="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-500 hover:bg-blue-500 hover:text-white transition-all"
-                            aria-label="Scroll to top"
-                        >
-                            <ChevronUp className="w-5 h-5" />
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={scrollToTop}
+                        className="w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--hairline-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--raised)] transition-colors duration-150 cursor-pointer"
+                        aria-label="Scroll to top"
+                    >
+                        <ArrowUp className="w-4 h-4" strokeWidth={1.5} />
+                    </button>
                 </div>
             </div>
         </footer>
     );
 };
-
-const SocialLink = ({ href, icon: Icon, label }) => (
-    <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-gray-600 dark:text-slate-400 hover:bg-blue-500 hover:text-white transition-all duration-300 transform hover:scale-110"
-        aria-label={label}
-    >
-        <Icon className="w-5 h-5" />
-    </a>
-);
 
 export default Footer;

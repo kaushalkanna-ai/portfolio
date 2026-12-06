@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import ThemeToggle from './ThemeToggle';
+import { Menu, X } from 'lucide-react';
 import DownloadResumeButton from './DownloadResumeButton';
 
 const NAV_ITEMS = [
@@ -20,7 +19,7 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 40);
+            setScrolled(window.scrollY > 24);
 
             if (location.pathname !== '/') return;
 
@@ -47,111 +46,98 @@ const Navbar = () => {
 
     useEffect(() => {
         setIsOpen(false);
-        if (location.pathname === '/now') {
-            setActiveSection('now');
-        } else if (location.pathname.startsWith('/projects') || location.pathname.startsWith('/writing')) {
+        if (location.pathname.startsWith('/projects') || location.pathname.startsWith('/writing')) {
             setActiveSection('impact');
         } else {
             setActiveSection('');
         }
     }, [location]);
 
-    const isItemActive = (item) => {
-        if (item.isRoute) return location.pathname === item.path;
-        return activeSection === item.id;
-    };
+    const isItemActive = (item) => activeSection === item.id;
 
     return (
         <nav
             data-scrolled={scrolled ? 'true' : 'false'}
-            className="navbar-slide-in fixed top-0 left-0 w-full z-50 px-3 sm:px-6 pt-3.5"
+            className={`fixed top-0 left-0 w-full z-50 border-b transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                scrolled || isOpen
+                    ? 'bg-[var(--bg)]/95 backdrop-blur-md border-[var(--hairline)]'
+                    : 'bg-transparent border-transparent'
+            }`}
         >
-            <div
-                className={`max-w-5xl mx-auto px-5 sm:px-6 py-2.5 flex justify-between items-center rounded-full border transition-[background-color,border-color,box-shadow] duration-300 ease-out ${
-                    scrolled || isOpen
-                        ? 'bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-gray-200/90 dark:border-white/15 shadow-lg shadow-blue-950/10'
-                        : 'bg-white/60 dark:bg-slate-900/55 backdrop-blur-lg border-gray-200/60 dark:border-white/10 shadow-sm shadow-blue-950/5'
-                }`}
-            >
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
                 <Link
                     to="/"
                     onClick={() => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                         setIsOpen(false);
                     }}
-                    className="font-bold text-2xl tracking-tighter text-gray-900 dark:text-white hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                    className="font-medium text-base text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors duration-150"
                 >
-                    dontula<span className="text-blue-500">.</span>
+                    dontula
                 </Link>
 
-                <div className="flex items-center gap-3 md:gap-4">
-                    <ul className="hidden md:flex space-x-1 lg:space-x-2 items-center">
+                <div className="flex items-center gap-6">
+                    <ul className="hidden md:flex items-center gap-1">
                         {NAV_ITEMS.map((item) => {
                             const active = isItemActive(item);
                             return (
-                                <li key={item.label} className="relative">
+                                <li key={item.label}>
                                     <Link
                                         to={item.path}
-                                        className={`relative px-3 py-1.5 rounded-full text-xs font-medium uppercase tracking-wide transition-colors duration-200 inline-block ${
+                                        className={`px-3 py-1.5 rounded-lg text-sm transition-colors duration-150 ${
                                             active
-                                                ? 'text-blue-600 dark:text-blue-400 font-semibold'
-                                                : 'text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400'
+                                                ? 'text-[var(--text-primary)] bg-[var(--raised)] font-medium'
+                                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                                         }`}
                                     >
-                                        {active && (
-                                            <motion.span
-                                                layoutId="navbarActivePill"
-                                                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                                className="absolute inset-0 rounded-full bg-blue-500/10 border border-blue-500/15"
-                                            />
-                                        )}
-                                        <span className="relative z-10">{item.label}</span>
+                                        {item.label}
                                     </Link>
                                 </li>
                             );
                         })}
-                        <li className="pl-2">
-                            <DownloadResumeButton variant="nav" />
-                        </li>
                     </ul>
 
-                    <ThemeToggle />
+                    <div className="flex items-center gap-2">
+                        <div className="hidden md:block">
+                            <DownloadResumeButton variant="nav" />
+                        </div>
 
-                    <button
-                        className="md:hidden text-gray-900 dark:text-white cursor-pointer focus:outline-none"
-                        onClick={() => setIsOpen(!isOpen)}
-                        aria-label="Toggle menu"
-                        aria-expanded={isOpen}
-                        aria-controls="mobile-menu"
-                    >
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            {isOpen ? (
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                            ) : (
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                            )}
-                        </svg>
-                    </button>
+                        <button
+                            type="button"
+                            className="md:hidden w-10 h-10 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                            onClick={() => setIsOpen(!isOpen)}
+                            aria-label="Toggle menu"
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-menu"
+                        >
+                            {isOpen ? <X className="w-4 h-4" strokeWidth={1.5} /> : <Menu className="w-4 h-4" strokeWidth={1.5} />}
+                        </button>
+                    </div>
                 </div>
             </div>
 
             {isOpen && (
-                <div
-                    id="mobile-menu"
-                    className="mobile-menu-open md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-gray-200/80 dark:border-white/10 shadow-xl"
-                >
-                    <ul className="flex flex-col p-6 space-y-4 items-end">
-                        {NAV_ITEMS.map((item) => (
-                            <li key={item.label}>
-                                <Link
-                                    to={item.path}
-                                    className={`text-lg font-medium transition-colors block ${
-                                        isItemActive(item)
-                                            ? 'text-blue-600 dark:text-blue-400 font-semibold'
-                                            : 'text-gray-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400'
-                                    }`}
-                                    onClick={() => {
-                                        if (!item.isRoute) {
+                <>
+                    <div
+                        className="md:hidden fixed inset-0 top-16 bg-[#0b0d14]/70 backdrop-blur-[2px] -z-10"
+                        onClick={() => setIsOpen(false)}
+                        aria-hidden="true"
+                    />
+                    <div
+                        id="mobile-menu"
+                        className="md:hidden bg-[var(--surface)] border-t border-[var(--hairline)] shadow-2xl"
+                    >
+                        <ul className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
+                            {NAV_ITEMS.map((item) => (
+                                <li key={item.label}>
+                                    <Link
+                                        to={item.path}
+                                        className={`flex items-center min-h-[44px] px-3 rounded-lg text-base transition-colors ${
+                                            isItemActive(item)
+                                                ? 'text-[var(--text-primary)] bg-[var(--raised)] font-medium'
+                                                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                                        }`}
+                                        onClick={() => {
                                             const targetHash = `#${item.id}`;
                                             if (location.hash === targetHash) {
                                                 const element = document.querySelector(targetHash);
@@ -161,21 +147,19 @@ const Navbar = () => {
                                                     }, 50);
                                                 }
                                             }
-                                        }
-
-                                        setIsOpen(false);
-                                        setTimeout(() => setIsOpen(false), 150);
-                                    }}
-                                >
-                                    {item.label}
-                                </Link>
+                                            setIsOpen(false);
+                                        }}
+                                    >
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                            <li className="pt-3 mt-2 border-t border-[var(--hairline)]">
+                                <DownloadResumeButton variant="nav" className="w-full h-11 text-sm" />
                             </li>
-                        ))}
-                        <li>
-                            <DownloadResumeButton variant="nav" className="text-lg" />
-                        </li>
-                    </ul>
-                </div>
+                        </ul>
+                    </div>
+                </>
             )}
         </nav>
     );

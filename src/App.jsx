@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState, useRef } from 'react';
+import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import { LazyMotion, domAnimation, AnimatePresence, motion } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
@@ -30,9 +30,8 @@ const ScrollProgress = () => {
   const progressRef = useRef(null);
 
   useEffect(() => {
-    // Initialize Lenis
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
       gestureDirection: 'vertical',
@@ -76,7 +75,7 @@ const ScrollProgress = () => {
   return (
     <div
       ref={progressRef}
-      className="fixed top-0 left-0 right-0 h-1 bg-blue-500 origin-left z-[60] will-change-transform"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--accent)] origin-left z-[60] will-change-transform"
       style={{ transform: 'scaleX(0)' }}
     />
   );
@@ -127,22 +126,21 @@ const Home = () => {
   );
 };
 
-// Animated Routes wrapper with page transitions
 const AnimatedRoutes = () => {
   const location = useLocation();
   const performance = detectPerformance();
   const shouldAnimate = !performance.prefersReducedMotion && !performance.animationsDisabled;
 
   const pageVariants = {
-    initial: shouldAnimate ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 },
+    initial: shouldAnimate ? { opacity: 0, y: 8 } : { opacity: 1, y: 0 },
     animate: { opacity: 1, y: 0 },
-    exit: shouldAnimate ? { opacity: 0, y: -20 } : { opacity: 1, y: 0 }
+    exit: shouldAnimate ? { opacity: 0, y: -6 } : { opacity: 1, y: 0 }
   };
 
   const pageTransition = {
     type: 'tween',
-    ease: 'anticipate',
-    duration: 0.4
+    ease: [0.22, 1, 0.36, 1],
+    duration: 0.28
   };
 
   return (
@@ -160,7 +158,7 @@ const AnimatedRoutes = () => {
           </motion.div>
         } />
         <Route path="/projects/:slug" element={
-          <Suspense fallback={<LoadingScreen message="Loading Case Study..." />}>
+          <Suspense fallback={<LoadingScreen message="Loading case study" />}>
             <motion.div
               initial="initial"
               animate="animate"
@@ -173,7 +171,7 @@ const AnimatedRoutes = () => {
           </Suspense>
         } />
         <Route path="/now" element={
-          <Suspense fallback={<LoadingScreen message="Loading..." />}>
+          <Suspense fallback={<LoadingScreen message="Loading" />}>
             <motion.div
               initial="initial"
               animate="animate"
@@ -186,7 +184,7 @@ const AnimatedRoutes = () => {
           </Suspense>
         } />
         <Route path="/writing/:slug" element={
-          <Suspense fallback={<LoadingScreen message="Loading Article..." />}>
+          <Suspense fallback={<LoadingScreen message="Loading essay" />}>
             <motion.div
               initial="initial"
               animate="animate"
@@ -199,7 +197,7 @@ const AnimatedRoutes = () => {
           </Suspense>
         } />
         <Route path="*" element={
-          <Suspense fallback={<LoadingScreen message="Searching..." />}>
+          <Suspense fallback={<LoadingScreen message="Loading" />}>
             <motion.div
               initial="initial"
               animate="animate"
@@ -224,20 +222,13 @@ function App() {
           <Router>
             <Analytics />
             <ConsoleWelcome />
-            <div className="bg-white dark:bg-slate-900 min-h-screen text-gray-900 dark:text-gray-100 transition-colors duration-300">
+            <div className="bg-[var(--bg)] min-h-screen text-[var(--text-primary)] transition-colors duration-200">
               <ScrollProgress />
-
-              <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-                {/* Optimized Background: Radial Gradients instead of Blur/Mix-Blend */}
-                <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500/20 to-transparent animate-pulse max-md:animate-none" />
-                <div className="hidden md:block absolute bottom-[20%] right-[10%] w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-teal-500/20 to-transparent animate-pulse" />
-              </div>
-
-              <div className="relative z-10">
-                <Navbar />
+              <Navbar />
+              <main>
                 <AnimatedRoutes />
-                <Footer />
-              </div>
+              </main>
+              <Footer />
             </div>
           </Router>
         </LazyMotion>

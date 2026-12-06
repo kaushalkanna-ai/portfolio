@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Clock } from 'lucide-react';
-import Button from '../components/Button';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import SEO from '../components/SEO';
 import { nowData } from '../data/now';
 
@@ -11,93 +10,76 @@ const Now = () => {
     }, []);
 
     return (
-        <div className="min-h-screen bg-white dark:bg-slate-900 text-gray-900 dark:text-white pt-20">
+        <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] pt-20 sm:pt-24 pb-16 sm:pb-24">
             <SEO
                 title="Now | What I'm Doing"
                 description={`What Kaushal Dontula is focused on right now: ${nowData.sections[0].items[0].text}`}
                 url="/now"
             />
 
-            <section className="py-20 px-4">
+            <section className="px-4 sm:px-6">
                 <div className="max-w-3xl mx-auto">
-                    {/* Header */}
-                    <div className="mb-12">
-                        <Button
-                            href="/"
-                            variant="ghost"
-                            size="sm"
-                            icon={ArrowLeft}
-                            className="text-gray-600 dark:text-gray-400 mb-8"
+                    <header className="pb-10 mb-12 border-b border-[var(--hairline)]">
+                        <Link
+                            to="/"
+                            className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] mb-8 transition-colors duration-150"
                         >
-                            Back to Home
-                        </Button>
+                            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+                            Back to home
+                        </Link>
 
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="text-5xl font-bold mb-6"
-                        >
+                        <h1 className="text-4xl font-medium tracking-[-0.025em] text-[var(--text-primary)] mb-3">
                             Now
-                        </motion.h1>
+                        </h1>
 
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.1 }}
-                            className="flex items-center gap-2 text-gray-500 dark:text-slate-400 text-sm font-mono"
-                        >
-                            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                        <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] tabular-nums">
                             <span>Updated {nowData.updated}</span>
-                            <span className="mx-2">•</span>
+                            <span>·</span>
                             <span>{nowData.location}</span>
-                        </motion.div>
-                    </div>
+                        </div>
+                    </header>
 
-                    {/* Content Sections */}
-                    <div className="space-y-16">
-                        {nowData.sections.map((section, index) => (
-                            <motion.div
-                                key={section.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.2 + (index * 0.1) }}
-                            >
-                                <div className="flex items-center gap-3 mb-6">
-                                    <div className="p-2 bg-blue-50 dark:bg-blue-500/10 rounded-lg text-blue-500">
-                                        <section.icon className="w-5 h-5" />
-                                    </div>
-                                    <h2 className="text-2xl font-bold">{section.title}</h2>
+                    <div className="space-y-12">
+                        {nowData.sections.map((section, idx) => (
+                            <div key={section.id} className="pb-10 border-b border-[var(--hairline)] last:border-b-0">
+                                <div className="flex items-baseline gap-3 mb-6">
+                                    <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                                        0{idx + 1}
+                                    </span>
+                                    <h2 className="text-xl font-medium text-[var(--text-primary)]">
+                                        {section.title}
+                                    </h2>
                                 </div>
 
-                                <ul className="space-y-6 border-l-2 border-gray-100 dark:border-white/5 pl-6 ml-3">
-                                    {section.items.map((item, idx) => (
-                                        <li key={idx} className="relative">
-                                            <span className="absolute -left-[31px] top-2 w-3 h-3 rounded-full bg-gray-200 dark:bg-slate-700 border-2 border-white dark:border-slate-900" />
-                                            <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-1">
+                                <ul className="space-y-6 pl-7">
+                                    {section.items.map((item, itemIdx) => (
+                                        <li key={itemIdx}>
+                                            <h3 className="text-base font-medium text-[var(--text-primary)] mb-1">
                                                 {item.text}
                                             </h3>
                                             {item.subtext && (
-                                                <p className="text-gray-600 dark:text-slate-400 leading-relaxed">
+                                                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                                                     {item.subtext}
                                                 </p>
                                             )}
                                         </li>
                                     ))}
                                 </ul>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.8 }}
-                        className="mt-20 pt-10 border-t border-gray-100 dark:border-white/5 text-center italic"
-                    >
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">
-                            Inspired by <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">Derek Sivers</a>.
-                        </p>
-                    </motion.div>
+                    <div className="mt-16 pt-8 border-t border-[var(--hairline)] text-xs text-[var(--text-muted)]">
+                        Inspired by{' '}
+                        <a
+                            href="https://nownownow.com/about"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[var(--accent)] hover:underline"
+                        >
+                            Derek Sivers
+                        </a>
+                    </div>
                 </div>
             </section>
         </div>

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import Button from './Button';
 import { trackFormSubmission } from './Analytics';
@@ -10,11 +9,10 @@ const ContactForm = () => {
         email: '',
         message: ''
     });
-    const [status, setStatus] = useState('idle'); // idle, submitting, success, error
+    const [status, setStatus] = useState('idle');
     const [errorMessage, setErrorMessage] = useState('');
     const [submittedName, setSubmittedName] = useState('');
 
-    // Access Key for Web3Forms
     const ACCESS_KEY = "5615857f-6dc4-4b6a-9bd9-1853feb303c1";
 
     const handleChange = (e) => {
@@ -61,122 +59,107 @@ const ContactForm = () => {
         }
     };
 
-    return (
-        <div className="w-full max-w-lg mx-auto bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-100 dark:border-slate-700 shadow-xl">
-            <AnimatePresence mode="wait">
-                {status === 'success' ? (
-                    <motion.div
-                        key="success"
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className="text-center py-12"
-                    >
-                        <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                            className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4"
-                        >
-                            <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
-                        </motion.div>
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Message Sent!</h3>
-                        <p className="text-gray-600 dark:text-gray-300">
-                            Thanks for reaching out{submittedName ? `, ${submittedName}` : ''}. I'll get back to you soon.
-                        </p>
-                        <button
-                            onClick={() => setStatus('idle')}
-                            className="mt-6 text-sm text-blue-600 dark:text-blue-400 hover:underline"
-                        >
-                            Send another message
-                        </button>
-                    </motion.div>
-                ) : (
-                    <motion.form
-                        key="form"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onSubmit={handleSubmit}
-                        className="space-y-6"
-                    >
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="space-y-2">
-                                <label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                    Name
-                                </label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    required
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
-                                    placeholder="John Doe"
-                                />
-                            </div>
-                            <div className="space-y-2">
-                                <label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                    Email
-                                </label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    required
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    className="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-gray-400"
-                                    placeholder="john@example.com"
-                                />
-                            </div>
-                        </div>
+    const inputClass =
+        "w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg)] text-[var(--text-primary)] border border-[var(--hairline-strong)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] outline-none transition-colors duration-150 text-base sm:text-sm placeholder:text-[var(--text-muted)]";
 
-                        <div className="space-y-2">
-                            <label htmlFor="message" className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Message
+    return (
+        <div className="w-full bg-[var(--surface)] rounded-xl p-5 sm:p-6 md:p-8 border border-[var(--hairline)]">
+            {status === 'success' ? (
+                <div className="text-center py-12">
+                    <div className="w-10 h-10 rounded-lg bg-[var(--raised)] border border-[var(--hairline)] flex items-center justify-center mx-auto mb-4">
+                        <CheckCircle className="w-5 h-5 text-[var(--positive)]" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2">Message Sent!</h3>
+                    <p className="text-sm text-[var(--text-secondary)]">
+                        Thanks for reaching out{submittedName ? `, ${submittedName}` : ''}. I'll get back to you soon.
+                    </p>
+                    <button
+                        type="button"
+                        onClick={() => setStatus('idle')}
+                        className="mt-6 text-sm text-[var(--accent)] hover:underline cursor-pointer"
+                    >
+                        Send another message
+                    </button>
+                </div>
+            ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-1.5 text-left">
+                            <label htmlFor="name" className="block text-xs font-medium text-[var(--text-secondary)]">
+                                Name
                             </label>
-                            <textarea
-                                id="message"
-                                name="message"
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
                                 required
-                                rows={4}
-                                value={formData.message}
+                                value={formData.name}
                                 onChange={handleChange}
-                                className="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-gray-400 resize-none"
-                                placeholder="Tell me about what you're building or how we can collaborate..."
+                                className={inputClass}
+                                placeholder="Your name"
                             />
                         </div>
+                        <div className="space-y-1.5 text-left">
+                            <label htmlFor="email" className="block text-xs font-medium text-[var(--text-secondary)]">
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                required
+                                value={formData.email}
+                                onChange={handleChange}
+                                className={inputClass}
+                                placeholder="name@company.com"
+                            />
+                        </div>
+                    </div>
 
-                        {status === 'error' && (
-                            <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3 text-sm text-red-600 dark:text-red-400">
-                                <AlertCircle className="w-5 h-5 shrink-0" />
-                                <p>{errorMessage}</p>
-                            </div>
+                    <div className="space-y-1.5 text-left">
+                        <label htmlFor="message" className="block text-xs font-medium text-[var(--text-secondary)]">
+                            Message
+                        </label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            required
+                            rows={4}
+                            value={formData.message}
+                            onChange={handleChange}
+                            className={`${inputClass} resize-none`}
+                            placeholder="Share a quick note about the role or topic"
+                        />
+                    </div>
+
+                    {status === 'error' && (
+                        <div className="p-3.5 bg-[var(--raised)] border border-[var(--negative)]/40 rounded-lg flex items-start gap-2.5 text-sm text-[var(--negative)] text-left">
+                            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} />
+                            <p>{errorMessage}</p>
+                        </div>
+                    )}
+
+                    <Button
+                        type="submit"
+                        variant="primary"
+                        size="lg"
+                        className="w-full justify-center"
+                        disabled={status === 'submitting'}
+                    >
+                        {status === 'submitting' ? (
+                            <>
+                                <Loader2 className="w-4 h-4 animate-spin mr-2" strokeWidth={1.5} />
+                                Sending...
+                            </>
+                        ) : (
+                            <>
+                                <Send className="w-4 h-4 mr-2" strokeWidth={1.5} />
+                                Send Message
+                            </>
                         )}
-
-                        <Button
-                            type="submit"
-                            variant="primary"
-                            size="lg"
-                            className="w-full justify-center"
-                            disabled={status === 'submitting'}
-                        >
-                            {status === 'submitting' ? (
-                                <>
-                                    <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                                    Sending...
-                                </>
-                            ) : (
-                                <>
-                                    <Send className="w-5 h-5 mr-2" />
-                                    Send Message
-                                </>
-                            )}
-                        </Button>
-                    </motion.form>
-                )}
-            </AnimatePresence>
+                    </Button>
+                </form>
+            )}
         </div>
     );
 };

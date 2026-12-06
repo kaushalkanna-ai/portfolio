@@ -4,42 +4,34 @@ import Impact from '../Impact';
 import { MemoryRouter } from 'react-router-dom';
 
 describe('Impact Component', () => {
-    it('renders the Impact/Work section', () => {
+    it('renders the Selected work section and tab controls', () => {
         render(
             <MemoryRouter>
                 <Impact />
             </MemoryRouter>
         );
 
-        expect(screen.getByRole('heading', { name: /Selected Work/i, hidden: true })).toBeInTheDocument();
-
-        const engButtons = screen.getAllByRole('button', { name: /Engineering/i });
-        expect(engButtons.length).toBeGreaterThan(0);
-
-        const strategyButtons = screen.getAllByRole('button', { name: /Strategy/i });
-        expect(strategyButtons.length).toBeGreaterThan(0);
+        expect(screen.getByRole('heading', { name: /Selected work/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Engineering/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Strategy/i })).toBeInTheDocument();
     });
 
-    it('switches between Projects and Writing tabs (Desktop & Mobile)', () => {
+    it('switches between Engineering case studies and Strategy essays', () => {
         render(
             <MemoryRouter>
                 <Impact />
             </MemoryRouter>
         );
 
-        const engButtons = screen.getAllByRole('button', { name: /Engineering/i });
-        const stratButtons = screen.getAllByRole('button', { name: /Strategy/i });
+        const engButton = screen.getByRole('button', { name: /Engineering/i });
+        const stratButton = screen.getByRole('button', { name: /Strategy/i });
 
-        fireEvent.click(stratButtons[0]);
-        expect(stratButtons[0].className).toContain('text-blue-500');
+        fireEvent.click(stratButton);
+        expect(stratButton.className).toContain('text-[var(--accent)]');
+        expect(screen.getByText(/AI Unit Economics/i)).toBeInTheDocument();
 
-        fireEvent.click(engButtons[0]);
-        expect(engButtons[0].className).toContain('text-blue-500');
-
-        fireEvent.click(stratButtons[1]);
-        expect(stratButtons[1].className).toContain('text-blue-500');
-
-        fireEvent.click(engButtons[1]);
-        expect(engButtons[1].className).toContain('text-blue-500');
+        fireEvent.click(engButton);
+        expect(engButton.className).toContain('text-[var(--accent)]');
+        expect(screen.getByText(/Multi-Agent AI Workflow Orchestration/i)).toBeInTheDocument();
     });
 });

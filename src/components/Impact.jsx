@@ -1,224 +1,223 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Code, Terminal, Calendar, Clock } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/projects';
 import { articles } from '../data/writing';
-
-const handleSpotlightMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-};
 
 const Impact = () => {
     const location = useLocation();
     const [activeTab, setActiveTab] = useState(location.state?.activeTab || 'projects');
 
-    const contentVariants = {
-        hidden: { opacity: 0, y: 16 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-        exit: { opacity: 0, y: -12, transition: { duration: 0.2 } }
-    };
+    const featuredProjects = projects.slice(0, 3);
+    const moreProjects = projects.slice(3);
+
+    const featuredArticles = articles.slice(0, 3);
+    const moreArticles = articles.slice(3);
 
     return (
-        <section id="impact" className="py-24 bg-white dark:bg-slate-900 text-gray-900 dark:text-white relative">
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/10 via-white dark:via-slate-900 to-white dark:to-slate-900 pointer-events-none" />
-
-            <div className="max-w-7xl mx-auto px-4 relative z-10">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <section id="impact" className="py-16 md:py-24 px-4 sm:px-6 border-t border-[var(--hairline)] bg-[var(--bg)]">
+            <div className="max-w-6xl mx-auto">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 md:mb-12">
                     <div>
-                        <motion.h2
-                            whileInView={{ opacity: 1, x: 0 }}
-                            initial={{ opacity: 0, x: -40 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5 }}
-                            className="text-4xl md:text-5xl font-bold border-l-4 border-blue-500 pl-4"
-                        >
-                            Selected Work<span className="text-blue-500">.</span>
-                        </motion.h2>
-                        <p className="text-gray-600 dark:text-slate-400 mt-3 pl-5 text-sm md:text-base">
-                            Architecture case studies and notes on engineering leadership, AI systems, and product strategy.
+                        <div className="flex items-baseline gap-3 sm:gap-4">
+                            <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">03</span>
+                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
+                                Selected work
+                            </h2>
+                        </div>
+                        <p className="text-sm text-[var(--text-secondary)] mt-2 md:pl-8">
+                            Architecture case studies and notes on AI systems, distributed platforms, and leadership.
                         </p>
                     </div>
 
-                    {/* Tab Navigation - Desktop Segmented Pill */}
-                    <div className="hidden md:inline-flex p-1.5 rounded-2xl bg-gray-100 dark:bg-slate-800/80 border border-gray-200/80 dark:border-white/10">
+                    {/* Segmented Tab Control — full-width touch targets on mobile, compact on sm+ */}
+                    <div className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex p-1 rounded-[10px] bg-[var(--surface)] border border-[var(--hairline-strong)]">
                         <button
+                            type="button"
                             onClick={() => setActiveTab('projects')}
-                            className={`relative px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer ${
+                            className={`h-10 sm:h-8 px-3.5 rounded-[6px] text-sm font-medium transition-[color,background-color] duration-150 flex items-center justify-center gap-2 cursor-pointer ${
                                 activeTab === 'projects'
-                                    ? 'text-blue-500 dark:text-blue-400'
-                                    : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white'
+                                    ? 'bg-[var(--raised)] text-[var(--accent)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                             }`}
                         >
-                            {activeTab === 'projects' && (
-                                <motion.span
-                                    layoutId="impactDesktopTab"
-                                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                                    className="absolute inset-0 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-200/60 dark:border-white/10"
-                                />
-                            )}
-                            <span className="relative z-10 flex items-center gap-2">
-                                <Code className="w-4 h-4" />
-                                Engineering
-                                <span className="text-xs font-mono px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                                    {projects.length}
-                                </span>
+                            <span>Engineering</span>
+                            <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                                {projects.length}
                             </span>
                         </button>
                         <button
+                            type="button"
                             onClick={() => setActiveTab('writing')}
-                            className={`relative px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 cursor-pointer ${
+                            className={`h-10 sm:h-8 px-3.5 rounded-[6px] text-sm font-medium transition-[color,background-color] duration-150 flex items-center justify-center gap-2 cursor-pointer ${
                                 activeTab === 'writing'
-                                    ? 'text-blue-500 dark:text-blue-400'
-                                    : 'text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white'
+                                    ? 'bg-[var(--raised)] text-[var(--accent)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+                                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                             }`}
                         >
-                            {activeTab === 'writing' && (
-                                <motion.span
-                                    layoutId="impactDesktopTab"
-                                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                                    className="absolute inset-0 bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-gray-200/60 dark:border-white/10"
-                                />
-                            )}
-                            <span className="relative z-10 flex items-center gap-2">
-                                <Terminal className="w-4 h-4" />
-                                Strategy
-                                <span className="text-xs font-mono px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                                    {articles.length}
-                                </span>
+                            <span>Strategy</span>
+                            <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                                {articles.length}
                             </span>
                         </button>
                     </div>
                 </div>
 
-                {/* Tab Navigation - Mobile Sticky */}
-                <div className="md:hidden sticky top-16 z-30 -mx-4 px-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-gray-200 dark:border-white/10 mb-8 transition-all duration-300">
-                    <div className="flex gap-8">
-                        <button
-                            onClick={() => setActiveTab('projects')}
-                            className={`py-3 text-base font-semibold transition-colors flex items-center gap-2 ${
-                                activeTab === 'projects'
-                                    ? 'text-blue-500 border-b-2 border-blue-500'
-                                    : 'text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white'
-                            }`}
-                        >
-                            <Code className="w-4 h-4" />
-                            Engineering ({projects.length})
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('writing')}
-                            className={`py-3 text-base font-semibold transition-colors flex items-center gap-2 ${
-                                activeTab === 'writing'
-                                    ? 'text-blue-500 border-b-2 border-blue-500'
-                                    : 'text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-white'
-                            }`}
-                        >
-                            <Terminal className="w-4 h-4" />
-                            Strategy ({articles.length})
-                        </button>
-                    </div>
-                </div>
+                {activeTab === 'projects' ? (
+                    <div className="space-y-10 md:space-y-12">
+                        {/* Featured Top 3 Flagship AI Systems */}
+                        <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
+                            {featuredProjects.map((project, idx) => (
+                                <Link
+                                    to={`/projects/${project.slug}`}
+                                    key={project.slug}
+                                    className="group flex flex-col bg-[var(--surface)] border border-[var(--hairline)] hover:border-[var(--hairline-strong)] rounded-xl overflow-hidden transition-colors duration-150"
+                                >
+                                    <div className="p-4 bg-[#eef0f5] border-b border-[var(--hairline)] aspect-[16/10] flex items-center justify-center overflow-hidden">
+                                        <img
+                                            src={project.image}
+                                            alt={`${project.title} architecture diagram`}
+                                            className="w-full h-full object-contain mix-blend-multiply"
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                    <div className="p-5 flex flex-col flex-grow">
+                                        <div className="flex items-center justify-between gap-2 mb-2">
+                                            <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                                                0{idx + 1}
+                                            </span>
+                                            <ArrowUpRight
+                                                className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors duration-150"
+                                                strokeWidth={1.5}
+                                            />
+                                        </div>
+                                        <h3 className="text-base font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150 leading-snug mb-2">
+                                            {project.title}
+                                        </h3>
+                                        <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4 flex-grow">
+                                            {project.description}
+                                        </p>
+                                        <div className="pt-3 border-t border-[var(--hairline)] font-mono text-xs text-[var(--text-primary)] leading-relaxed">
+                                            {project.impact}
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
 
-                {/* Content Area */}
-                <div className="min-h-[520px]">
-                    <AnimatePresence mode="wait">
-                        {activeTab === 'projects' ? (
-                            <motion.div
-                                key="projects"
-                                variants={contentVariants}
-                                initial="hidden"
-                                animate="visible"
-                                exit="exit"
-                                className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-                            >
-                                {projects.map((project) => (
-                                    <Link to={`/projects/${project.slug}`} key={project.slug} className="block h-full">
-                                        <div
-                                            onMouseMove={handleSpotlightMove}
-                                            className="spotlight-card group relative bg-white dark:bg-slate-800/50 md:backdrop-blur-md rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-blue-500/10 border border-gray-200/80 dark:border-white/10 hover:border-blue-500/40 transition-all duration-300 h-full md:hover:-translate-y-1 flex flex-col"
-                                        >
-                                            <div className={`h-1 w-full bg-gradient-to-r ${project.color} opacity-80 group-hover:opacity-100 transition-opacity`} />
-                                            <div className="p-6 h-full flex flex-col items-start relative z-10">
-                                                <h3 className="text-lg font-bold mb-2.5 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                        {/* Compact Systems Archive */}
+                        <div>
+                            <div className="text-xs font-mono text-[var(--text-muted)] mb-3 sm:mb-4">
+                                Additional systems
+                            </div>
+                            <div className="border-t border-[var(--hairline)] divide-y divide-[var(--hairline)]">
+                                {moreProjects.map((project, idx) => (
+                                    <Link
+                                        to={`/projects/${project.slug}`}
+                                        key={project.slug}
+                                        className="group py-4 sm:px-3 sm:-mx-3 rounded-lg hover:bg-[var(--surface)] grid md:grid-cols-12 gap-2 md:gap-6 items-baseline transition-colors duration-150"
+                                    >
+                                        <div className="md:col-span-5 flex items-baseline justify-between gap-3">
+                                            <div className="flex items-baseline gap-3 min-w-0">
+                                                <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums shrink-0">
+                                                    0{idx + 4}
+                                                </span>
+                                                <span className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
                                                     {project.title}
-                                                </h3>
-                                                <p className="text-gray-600 dark:text-slate-300 mb-4 text-sm leading-relaxed flex-grow">
-                                                    {project.description}
-                                                </p>
-                                                <div className="w-full mb-4 text-xs text-blue-700 dark:text-blue-300 font-medium bg-blue-50/80 dark:bg-blue-500/10 border-l-2 border-blue-500 px-3 py-2 rounded-r-lg">
-                                                    {project.impact}
-                                                </div>
-                                                <div className="flex flex-wrap gap-1.5 mt-auto mb-4">
-                                                    {project.tech.slice(0, 4).map((t) => (
-                                                        <span key={t} className="text-[11px] font-mono px-2 py-0.5 bg-gray-100 dark:bg-slate-900/70 rounded-md border border-gray-200 dark:border-white/10 text-gray-700 dark:text-slate-300">
-                                                            {t}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                                <div className="flex items-center text-blue-600 dark:text-blue-400 text-sm font-semibold mt-auto group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
-                                                    View Case Study
-                                                    <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-                                                </div>
+                                                </span>
                                             </div>
+                                            <ArrowUpRight
+                                                className="md:hidden w-4 h-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent)]"
+                                                strokeWidth={1.5}
+                                            />
+                                        </div>
+                                        <div className="md:col-span-4 pl-7 md:pl-0 font-mono text-xs text-[var(--text-secondary)]">
+                                            {project.impact}
+                                        </div>
+                                        <div className="md:col-span-3 pl-7 md:pl-0 flex items-center justify-between md:justify-end gap-2">
+                                            <span className="text-xs text-[var(--text-muted)] truncate">
+                                                {project.tech.slice(0, 3).join(' · ')}
+                                            </span>
+                                            <ArrowUpRight
+                                                className="hidden md:block w-4 h-4 shrink-0 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors duration-150"
+                                                strokeWidth={1.5}
+                                            />
                                         </div>
                                     </Link>
                                 ))}
-                            </motion.div>
-                        ) : (
-                            <motion.div
-                                key="writing"
-                                variants={contentVariants}
-                                initial="hidden"
-                                animate="visible"
-                                exit="exit"
-                                className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-                            >
-                                {articles.map((article) => (
-                                    <Link to={`/writing/${article.slug}`} key={article.id} className="block h-full">
-                                        <div
-                                            onMouseMove={handleSpotlightMove}
-                                            className="spotlight-card group relative bg-white dark:bg-slate-800/50 md:backdrop-blur-md rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-blue-500/10 border border-gray-200/80 dark:border-white/10 hover:border-blue-500/40 transition-all duration-300 h-full md:hover:-translate-y-1 flex flex-col"
-                                        >
-                                            <div className={`h-1 w-full bg-gradient-to-r ${article.color} opacity-80 group-hover:opacity-100 transition-opacity`} />
-                                            <div className="p-6 h-full flex flex-col items-start relative z-10">
-                                                <div className="flex items-center gap-3 text-xs font-mono text-gray-500 dark:text-slate-400 mb-3">
-                                                    <span className="inline-flex items-center gap-1">
-                                                        <Calendar className="w-3.5 h-3.5" />
-                                                        {article.date}
-                                                    </span>
-                                                    <span>·</span>
-                                                    <span className="inline-flex items-center gap-1">
-                                                        <Clock className="w-3.5 h-3.5" />
-                                                        {article.readTime}
-                                                    </span>
-                                                </div>
-                                                <h3 className="text-lg font-bold mb-2.5 text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
-                                                    {article.title}
-                                                </h3>
-                                                <p className="text-gray-600 dark:text-slate-300 mb-4 text-sm leading-relaxed flex-grow">
-                                                    {article.summary}
-                                                </p>
-                                                <div className="flex flex-wrap gap-1.5 mt-auto mb-4">
-                                                    {article.tags.map((t) => (
-                                                        <span key={t} className="text-[11px] font-mono px-2 py-0.5 bg-gray-100 dark:bg-slate-900/70 rounded-md border border-gray-200 dark:border-white/10 text-gray-700 dark:text-slate-300">
-                                                            {t}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                                <div className="flex items-center text-blue-600 dark:text-blue-400 text-sm font-semibold mt-auto">
-                                                    Read Article
-                                                    <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-                                                </div>
-                                            </div>
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    <div className="space-y-10 md:space-y-12">
+                        {/* Featured Top 3 Recent Essays */}
+                        <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
+                            {featuredArticles.map((article) => (
+                                <Link
+                                    to={`/writing/${article.slug}`}
+                                    key={article.id}
+                                    className="group flex flex-col bg-[var(--surface)] border border-[var(--hairline)] hover:border-[var(--hairline-strong)] rounded-xl p-5 sm:p-6 transition-colors duration-150"
+                                >
+                                    <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                                        <span>{article.date}</span>
+                                        <span>{article.readTime}</span>
+                                    </div>
+                                    <h3 className="text-base font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150 leading-snug mb-2.5 sm:mb-3">
+                                        {article.title}
+                                    </h3>
+                                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-5 sm:mb-6 flex-grow">
+                                        {article.summary}
+                                    </p>
+                                    <div className="pt-3 border-t border-[var(--hairline)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                                        <span className="font-mono">{article.tags.join(' · ')}</span>
+                                        <ArrowUpRight
+                                            className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors duration-150 shrink-0"
+                                            strokeWidth={1.5}
+                                        />
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+
+                        {/* Editorial Essay Index */}
+                        <div>
+                            <div className="text-xs font-mono text-[var(--text-muted)] mb-3 sm:mb-4">
+                                Archive
+                            </div>
+                            <div className="border-t border-[var(--hairline)] divide-y divide-[var(--hairline)]">
+                                {moreArticles.map((article) => (
+                                    <Link
+                                        to={`/writing/${article.slug}`}
+                                        key={article.id}
+                                        className="group py-4 sm:px-3 sm:-mx-3 rounded-lg hover:bg-[var(--surface)] grid md:grid-cols-12 gap-1.5 md:gap-6 items-baseline transition-colors duration-150"
+                                    >
+                                        <div className="md:col-span-2 flex items-center justify-between">
+                                            <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                                                {article.date}
+                                            </span>
+                                            <ArrowUpRight
+                                                className="md:hidden w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)]"
+                                                strokeWidth={1.5}
+                                            />
                                         </div>
+                                        <span className="md:col-span-5 text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
+                                            {article.title}
+                                        </span>
+                                        <span className="md:col-span-4 text-xs text-[var(--text-secondary)] line-clamp-2 md:line-clamp-1">
+                                            {article.summary}
+                                        </span>
+                                        <span className="hidden md:flex md:col-span-1 items-center justify-end font-mono text-xs text-[var(--text-muted)]">
+                                            <ArrowUpRight
+                                                className="w-4 h-4 group-hover:text-[var(--accent)] transition-colors duration-150"
+                                                strokeWidth={1.5}
+                                            />
+                                        </span>
                                     </Link>
                                 ))}
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
             </div>
         </section>
     );

@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Calendar, Clock, Linkedin, CheckCircle2, List } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { articles } from '../data/writing';
 
@@ -15,12 +14,6 @@ const slugifyHeading = (text) =>
 const BlogPost = () => {
     const { slug } = useParams();
     const [activeHeading, setActiveHeading] = useState('');
-    const { scrollYProgress } = useScroll();
-    const scaleX = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
-        restDelta: 0.001
-    });
 
     const articleIndex = useMemo(
         () => articles.findIndex(a => a.slug === slug),
@@ -30,7 +23,6 @@ const BlogPost = () => {
     const prevArticle = articleIndex > 0 ? articles[articleIndex - 1] : null;
     const nextArticle = articleIndex >= 0 && articleIndex < articles.length - 1 ? articles[articleIndex + 1] : null;
 
-    // Extract <h2> headings and inject anchor IDs for Table of Contents
     const { processedContent, headings } = useMemo(() => {
         if (!article) return { processedContent: '', headings: [] };
         const extracted = [];
@@ -72,7 +64,7 @@ const BlogPost = () => {
     }
 
     return (
-        <article className="min-h-screen bg-white dark:bg-slate-900 text-gray-900 dark:text-white pt-24 pb-20 relative">
+        <article className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] pt-20 sm:pt-24 pb-16 sm:pb-24">
             <SEO
                 title={article.title}
                 description={article.summary}
@@ -80,115 +72,99 @@ const BlogPost = () => {
                 type="article"
             />
 
-            {/* Reading Progress Bar */}
-            <motion.div
-                className="fixed top-0 left-0 right-0 h-1 bg-blue-500 origin-left z-50"
-                style={{ scaleX }}
-            />
-
-            <div className="max-w-6xl mx-auto px-4">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <div className="grid lg:grid-cols-12 gap-12 items-start">
                     {/* Main Article Column */}
-                    <div className="lg:col-span-8 lg:col-start-1 max-w-3xl w-full">
-                        {/* Navigation */}
+                    <div className="lg:col-span-8 max-w-3xl w-full">
                         <Link
                             to="/#impact"
                             state={{ activeTab: 'writing' }}
-                            className="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-blue-500 mb-8 transition-colors group text-sm"
+                            className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] mb-8 transition-colors duration-150"
                         >
-                            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                            Back to Writing
+                            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+                            Back to writing
                         </Link>
 
-                        {/* Header */}
-                        <motion.header
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="mb-10 border-b border-gray-200/80 dark:border-white/10 pb-10"
-                        >
-                            <div className="flex flex-wrap gap-4 text-xs text-gray-500 dark:text-gray-400 mb-5 font-mono">
-                                <div className="flex items-center gap-1.5">
-                                    <Calendar className="w-3.5 h-3.5" />
-                                    {article.date}
-                                </div>
-                                <div className="flex items-center gap-1.5">
-                                    <Clock className="w-3.5 h-3.5" />
-                                    {article.readTime}
-                                </div>
+                        <header className="mb-10 border-b border-[var(--hairline)] pb-10">
+                            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[var(--text-muted)] tabular-nums mb-4">
+                                <span>{article.date}</span>
+                                <span>·</span>
+                                <span>{article.readTime}</span>
+                                <span>·</span>
+                                <span>{article.tags.join(' · ')}</span>
                             </div>
 
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-gray-900 dark:text-white">
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.025em] leading-[1.12] text-[var(--text-primary)] mb-5">
                                 {article.title}
                             </h1>
 
-                            <div className="flex flex-wrap gap-2 mb-6">
-                                {article.tags.map(tag => (
-                                    <span
-                                        key={tag}
-                                        className="px-3 py-1 bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 rounded-full text-xs font-mono font-medium text-blue-600 dark:text-blue-400"
-                                    >
-                                        #{tag}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <p className="text-lg md:text-xl text-gray-600 dark:text-slate-300 leading-relaxed font-light">
+                            <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
                                 {article.summary}
                             </p>
-                        </motion.header>
+                        </header>
 
-                        {/* Key Takeaways */}
                         {article.keyTakeaways && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 16 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.1 }}
-                                className="bg-gray-50 dark:bg-slate-800/50 rounded-2xl p-6 md:p-8 mb-10 border border-gray-200/70 dark:border-white/10"
-                            >
-                                <h3 className="text-xs font-mono font-bold mb-4 flex items-center gap-2 uppercase tracking-wider text-gray-900 dark:text-white">
-                                    <CheckCircle2 className="w-4 h-4 text-teal-500" />
-                                    Key Takeaways
-                                </h3>
-                                <ul className="space-y-3">
+                            <div className="bg-[var(--surface)] rounded-xl p-5 sm:p-6 mb-8 sm:mb-10 border border-[var(--hairline)]">
+                                <h2 className="font-mono text-xs text-[var(--text-muted)] mb-4">
+                                    Key takeaways
+                                </h2>
+                                <ul className="space-y-2.5 pl-4 list-disc text-sm text-[var(--text-secondary)] leading-relaxed marker:text-[var(--text-muted)]">
                                     {article.keyTakeaways.map((point, idx) => (
-                                        <li key={idx} className="flex items-start gap-3 text-sm md:text-base text-gray-700 dark:text-slate-300">
-                                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-teal-500 flex-shrink-0" />
-                                            <span>{point}</span>
+                                        <li key={idx}>{point}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+
+                        {headings.length > 0 && (
+                            <details className="lg:hidden mb-8 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] px-5 py-3.5">
+                                <summary className="font-mono text-xs text-[var(--text-secondary)] cursor-pointer select-none">
+                                    On this page ({headings.length})
+                                </summary>
+                                <ul className="mt-3 pt-3 border-t border-[var(--hairline)] space-y-2">
+                                    {headings.map((h) => (
+                                        <li key={h.id}>
+                                            <a
+                                                href={`#${h.id}`}
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    const el = document.getElementById(h.id);
+                                                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                                                }}
+                                                className="block py-1 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                                            >
+                                                {h.text}
+                                            </a>
                                         </li>
                                     ))}
                                 </ul>
-                            </motion.div>
+                            </details>
                         )}
 
-                        {/* Content */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.18 }}
-                            className="prose prose-lg dark:prose-invert max-w-none
-                                prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-white prose-headings:scroll-mt-28
-                                prose-p:text-gray-700 dark:prose-p:text-slate-300 prose-p:leading-8
-                                prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-a:no-underline hover:prose-a:underline
-                                prose-strong:text-gray-900 dark:prose-strong:text-white
-                                prose-ul:my-6 prose-li:my-2
-                                prose-blockquote:border-l-4 prose-blockquote:border-blue-500/50 prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-gray-500 dark:prose-blockquote:text-slate-400
-                                prose-code:text-blue-600 dark:prose-code:text-blue-400 prose-code:bg-blue-50 dark:prose-code:bg-blue-900/20 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none"
+                        <div
+                            className="space-y-5 text-base leading-8 text-[var(--text-secondary)]
+                                [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:tracking-[-0.015em] [&_h2]:text-[var(--text-primary)] [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:scroll-mt-24
+                                [&_p.lead]:text-lg [&_p.lead]:text-[var(--text-primary)] [&_p.lead]:leading-8
+                                [&_strong]:font-medium [&_strong]:text-[var(--text-primary)]
+                                [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_ul]:my-5
+                                [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-2 [&_ol]:my-5
+                                [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--accent)] [&_blockquote]:pl-5 [&_blockquote]:my-6 [&_blockquote]:text-[var(--text-primary)]
+                                [&_code]:font-mono [&_code]:text-xs [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:bg-[var(--raised)] [&_code]:text-[var(--text-primary)]"
                             dangerouslySetInnerHTML={{ __html: processedContent }}
                         />
 
-                        {/* Previous / Next Article */}
                         {(prevArticle || nextArticle) && (
-                            <div className="mt-14 pt-10 border-t border-gray-200 dark:border-white/10 grid sm:grid-cols-2 gap-4">
+                            <div className="mt-14 pt-10 border-t border-[var(--hairline)] grid sm:grid-cols-2 gap-4">
                                 {prevArticle ? (
                                     <Link
                                         to={`/writing/${prevArticle.slug}`}
-                                        className="group p-5 rounded-2xl border border-gray-200/80 dark:border-white/10 hover:border-blue-500/40 bg-gray-50/70 dark:bg-slate-800/40 transition-all"
+                                        className="group p-5 rounded-xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] bg-[var(--surface)] transition-colors duration-150"
                                     >
-                                        <span className="text-[11px] font-mono uppercase tracking-wider text-gray-500 dark:text-slate-400 flex items-center gap-1 mb-1.5">
-                                            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+                                        <span className="font-mono text-xs text-[var(--text-muted)] flex items-center gap-1.5 mb-2">
+                                            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                                             Newer
                                         </span>
-                                        <span className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+                                        <span className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150 line-clamp-2">
                                             {prevArticle.title}
                                         </span>
                                     </Link>
@@ -197,13 +173,13 @@ const BlogPost = () => {
                                 {nextArticle && (
                                     <Link
                                         to={`/writing/${nextArticle.slug}`}
-                                        className="group p-5 rounded-2xl border border-gray-200/80 dark:border-white/10 hover:border-blue-500/40 bg-gray-50/70 dark:bg-slate-800/40 transition-all text-right"
+                                        className="group p-5 rounded-xl border border-[var(--hairline)] hover:border-[var(--hairline-strong)] bg-[var(--surface)] transition-colors duration-150 text-left sm:text-right"
                                     >
-                                        <span className="text-[11px] font-mono uppercase tracking-wider text-gray-500 dark:text-slate-400 inline-flex items-center justify-end gap-1 mb-1.5">
+                                        <span className="font-mono text-xs text-[var(--text-muted)] inline-flex items-center gap-1.5 mb-2">
                                             Older
-                                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                                            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                                         </span>
-                                        <span className="block text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
+                                        <span className="block text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150 line-clamp-2">
                                             {nextArticle.title}
                                         </span>
                                     </Link>
@@ -211,23 +187,24 @@ const BlogPost = () => {
                             </div>
                         )}
 
-                        {/* Connect / Share */}
-                        <div className="mt-10 pt-10 border-t border-gray-200 dark:border-white/10">
-                            <div className="flex flex-col md:flex-row justify-between items-center gap-6 bg-gray-50 dark:bg-slate-800/50 p-7 rounded-2xl border border-gray-200/70 dark:border-white/10">
-                                <div className="text-center md:text-left">
-                                    <h3 className="text-lg font-bold mb-1">Enjoyed this perspective?</h3>
-                                    <p className="text-sm text-gray-600 dark:text-slate-400">
-                                        Let's talk engineering leadership and product strategy.
+                        <div className="mt-10 pt-10 border-t border-[var(--hairline)]">
+                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[var(--surface)] p-6 rounded-xl border border-[var(--hairline)]">
+                                <div>
+                                    <h3 className="text-base font-medium text-[var(--text-primary)]">
+                                        Continue the conversation
+                                    </h3>
+                                    <p className="text-sm text-[var(--text-secondary)] mt-1">
+                                        Happy to compare notes on engineering leadership and product strategy.
                                     </p>
                                 </div>
                                 <a
                                     href="https://www.linkedin.com/in/kaushaldontula/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 px-5 py-2.5 bg-[#0077b5] text-white rounded-xl text-sm font-medium hover:bg-[#006396] transition-colors shrink-0"
+                                    className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[var(--raised)] hover:border-[var(--text-muted)] border border-[var(--hairline-strong)] text-sm font-medium text-[var(--text-primary)] transition-colors duration-150 shrink-0"
                                 >
-                                    <Linkedin className="w-4 h-4" />
                                     Connect on LinkedIn
+                                    <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)]" strokeWidth={1.5} />
                                 </a>
                             </div>
                         </div>
@@ -235,14 +212,13 @@ const BlogPost = () => {
 
                     {/* Sticky Desktop Table of Contents */}
                     {headings.length > 0 && (
-                        <aside className="hidden lg:block lg:col-span-4 sticky top-28">
-                            <div className="bg-gray-50/80 dark:bg-slate-800/40 rounded-2xl p-6 border border-gray-200/70 dark:border-white/10">
-                                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400 mb-4">
-                                    <List className="w-3.5 h-3.5 text-blue-500" />
-                                    On This Page
+                        <aside className="hidden lg:block lg:col-span-4 sticky top-24">
+                            <div className="p-6 rounded-xl bg-[var(--surface)] border border-[var(--hairline)]">
+                                <div className="font-mono text-xs text-[var(--text-muted)] mb-4">
+                                    On this page
                                 </div>
                                 <nav aria-label="Table of contents">
-                                    <ul className="space-y-2.5 border-l border-gray-200 dark:border-white/10">
+                                    <ul className="space-y-2.5 border-l border-[var(--hairline)]">
                                         {headings.map((h) => {
                                             const active = activeHeading === h.id;
                                             return (
@@ -254,10 +230,10 @@ const BlogPost = () => {
                                                             const el = document.getElementById(h.id);
                                                             if (el) el.scrollIntoView({ behavior: 'smooth' });
                                                         }}
-                                                        className={`block pl-4 -ml-px border-l-2 text-sm transition-colors ${
+                                                        className={`block pl-4 -ml-px border-l-2 text-sm transition-colors duration-150 ${
                                                             active
-                                                                ? 'border-blue-500 text-blue-600 dark:text-blue-400 font-semibold'
-                                                                : 'border-transparent text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
+                                                                ? 'border-[var(--accent)] text-[var(--text-primary)] font-medium'
+                                                                : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                                                         }`}
                                                     >
                                                         {h.text}

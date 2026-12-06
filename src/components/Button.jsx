@@ -12,32 +12,37 @@ const Button = ({
     icon: Icon,
     ...props
 }) => {
-    const baseStyles = "inline-flex items-center justify-center font-semibold rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed";
+    const baseStyles =
+        "inline-flex items-center justify-center font-medium rounded-lg transition-[color,background-color,border-color,opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
 
     const sizeStyles = {
-        sm: "px-4 py-2 text-sm",
-        md: "px-6 py-3 text-base",
-        lg: "px-8 py-4 text-lg",
+        sm: "h-9 px-3.5 text-sm",
+        md: "h-10 px-4 text-sm",
+        lg: "h-11 px-5 text-sm",
     };
 
     const variantStyles = {
-        primary: "bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-500 dark:to-cyan-500 text-white shadow-lg shadow-blue-500/20 dark:shadow-cyan-500/20 hover:shadow-blue-500/40 dark:hover:shadow-cyan-500/40 hover:brightness-110",
-        secondary: "bg-white dark:bg-slate-800 text-gray-900 dark:text-white border border-gray-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-cyan-400 hover:shadow-lg",
-        glass: "bg-white/60 dark:bg-white/5 backdrop-blur-md border border-gray-300 dark:border-white/10 text-gray-900 dark:text-white hover:bg-white/80 dark:hover:bg-white/10 hover:border-blue-500/50 hover:shadow-md transition-all",
-        ghost: "bg-transparent text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-blue-50 dark:hover:bg-blue-900/10",
-        outline: "bg-transparent border-2 border-blue-600 dark:border-cyan-500 text-blue-600 dark:text-cyan-400 hover:bg-blue-50 dark:hover:bg-cyan-950/30"
+        primary:
+            "bg-[#eef0f5] text-[#0b0d14] hover:bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]",
+        secondary:
+            "bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--hairline-strong)] hover:bg-[var(--raised)]",
+        glass:
+            "bg-[var(--raised)] text-[var(--text-primary)] border border-[var(--hairline-strong)] hover:border-[var(--text-muted)]",
+        ghost:
+            "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--raised)]",
+        outline:
+            "bg-transparent border border-[var(--hairline-strong)] text-[var(--text-primary)] hover:bg-[var(--raised)]"
     };
 
-    const combinedClassName = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
+    const combinedClassName = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant] || variantStyles.primary} ${className}`;
 
     const animationProps = {
-        whileHover: { scale: 1.05 },
-        whileTap: { scale: 0.95 }
+        whileTap: { scale: 0.98 }
     };
 
     const content = (
         <>
-            {Icon && <Icon className={`w-5 h-5 ${children ? 'mr-2' : ''}`} />}
+            {Icon && <Icon className={`w-4 h-4 ${children ? 'mr-2' : ''}`} strokeWidth={1.5} />}
             {children}
         </>
     );

@@ -1,22 +1,11 @@
-import { render, screen, act } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import Hero from '../Hero';
 import { MemoryRouter } from 'react-router-dom';
-
 import { ThemeProvider } from '../../context/ThemeContext';
-
-// Mock react-scroll Link (Hero uses it for "Explore My Work")
-vi.mock('react-scroll', () => ({
-    Link: ({ children, to }) => <a href={`#${to}`}>{children}</a>
-}));
-
-vi.mock('../ParticleBackground', () => ({
-    default: () => <div data-testid="particle-bg">Particle Background</div>
-}));
 
 vi.mock('framer-motion', () => ({
     motion: {
-        span: ({ children, ...props }) => <span {...props}>{children}</span>,
         div: ({ children, ...props }) => <div {...props}>{children}</div>,
         button: ({ children, ...props }) => <button {...props}>{children}</button>,
         a: ({ children, ...props }) => <a {...props}>{children}</a>,
@@ -25,7 +14,7 @@ vi.mock('framer-motion', () => ({
 }));
 
 describe('Hero Component', () => {
-    it('renders the main headline and subheadline', () => {
+    it('renders the main headline and positioning subheadline', () => {
         render(
             <ThemeProvider>
                 <MemoryRouter>
@@ -35,10 +24,10 @@ describe('Hero Component', () => {
         );
 
         expect(screen.getByText(/Kaushal Dontula/i)).toBeInTheDocument();
-        expect(screen.getByText(/Senior Engineering/i)).toBeInTheDocument();
+        expect(screen.getByText(/Senior Engineering & Product Executive/i)).toBeInTheDocument();
     });
 
-    it('renders call-to-action buttons', () => {
+    it('renders primary and secondary call-to-action buttons', () => {
         render(
             <ThemeProvider>
                 <MemoryRouter>
@@ -50,9 +39,7 @@ describe('Hero Component', () => {
         expect(screen.getByText(/View Resume/i)).toBeInTheDocument();
     });
 
-
-    it('rotates phrases over time', async () => {
-        vi.useFakeTimers();
+    it('renders the optical prism hero visual', () => {
         render(
             <ThemeProvider>
                 <MemoryRouter>
@@ -60,17 +47,7 @@ describe('Hero Component', () => {
                 </MemoryRouter>
             </ThemeProvider>
         );
-
-        expect(screen.getByText(/Senior Engineering/i)).toBeInTheDocument();
-
-        // Advance time
-        await act(async () => {
-            vi.advanceTimersByTime(2500);
-        });
-
-        // Check next phrase
-        expect(screen.getByText(/Architecting Scalable/i)).toBeInTheDocument();
-
-        vi.useRealTimers();
+        const images = screen.getAllByAltText(/optical glass prism/i);
+        expect(images.length).toBeGreaterThan(0);
     });
 });
