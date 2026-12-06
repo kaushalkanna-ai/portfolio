@@ -27,13 +27,7 @@ const Button = ({
         primary:
             "bg-[#eef0f5] text-[#0b0d14] hover:bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]",
         secondary:
-            "bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--hairline-strong)] hover:bg-[var(--raised)]",
-        glass:
-            "bg-[var(--raised)] text-[var(--text-primary)] border border-[var(--hairline-strong)] hover:border-[var(--text-muted)]",
-        ghost:
-            "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--raised)]",
-        outline:
-            "bg-transparent border border-[var(--hairline-strong)] text-[var(--text-primary)] hover:bg-[var(--raised)]"
+            "bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--hairline-strong)] hover:bg-[var(--raised)]"
     };
 
     const combinedClassName = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant] || variantStyles.primary} ${className}`;

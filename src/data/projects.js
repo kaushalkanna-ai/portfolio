@@ -7,7 +7,6 @@ export const projects = [
         impact: "65% workflow automation · 99.2% policy compliance · <1.8s p95 step latency",
         goal: "Move AI from passive chat sidebars into audited workflows that can safely call internal tools.",
         timeline: "4 Months Architecture to Production",
-        fullDescription: "A workflow control plane that coordinates specialist agents across research, data lookup, and operational actions. Instead of letting models loop freely, it wraps reasoning steps inside explicit state machines, routes tool calls through an MCP gateway with RBAC, pauses on sensitive writes for human approval, and logs every trace for offline evaluation.",
         challenge: "Open-ended agent loops looked great in demos but failed quickly on real accounts. Small errors stacked up across steps, tool calls were hard to audit, and security would not approve write access without strict guardrails.",
         solution: "We moved workflow state, retries, and permissions into deterministic code and limited the LLM to bounded reasoning steps. All internal tools sit behind a single MCP gateway with per-tenant RBAC, step and token caps, and OpenTelemetry tracing wired straight into our eval suite.",
         results: [
@@ -31,7 +30,6 @@ export const projects = [
         impact: "58% inference cost reduction · 3.2x faster p95 latency · 99.98% AI uptime",
         goal: "Cut monthly inference bills and latency while giving security and finance one place to govern AI traffic.",
         timeline: "3 Months Architecture to Production",
-        fullDescription: "A low-overhead Golang gateway sitting in front of every internal and customer-facing LLM call. It checks request complexity on the fly to decide between fast self-hosted vLLM models and frontier APIs, strips sensitive fields before traffic leaves our VPC, caches repeat requests in Redis, and fails over automatically when a provider slows down.",
         challenge: "Every product team was calling large frontier models directly for basic tasks like tagging and summarization. Token spend grew faster than revenue, p95 latency crept past five seconds, and single-vendor outages broke core features.",
         solution: "Built a shared Golang proxy with Redis prompt and semantic caching. Added a lightweight router that sends roughly 70% of routine extraction and classification work to smaller vLLM clusters, keeping frontier models for harder synthesis. Circuit breakers and shadow tests keep quality steady across providers.",
         results: [
@@ -55,7 +53,6 @@ export const projects = [
         impact: "94% citation groundedness · -70% hallucination rate · 450ms retrieval p95",
         goal: "Ground AI answers in live company data with strict access controls and clickable citations.",
         timeline: "4 Months Architecture to Production",
-        fullDescription: "A retrieval and context-building service pulling from internal docs, CRM records, and wikis. It updates incrementally as source files change, enforces each user's existing document permissions at query time, and checks generated claims against retrieved passages before returning an answer.",
         challenge: "Basic vector-only RAG missed exact SKU codes and internal acronyms, occasionally surfaced restricted documents to the wrong role, and grew stale whenever source docs changed.",
         solution: "Set up an event-driven Kafka pipeline to keep chunks and ACL metadata fresh across ElasticSearch (BM25) and pgvector. At query time, we fuse lexical and vector matches, filter strictly by user permissions, run a cross-encoder reranker, and attach passage citations to every claim.",
         results: [
@@ -79,7 +76,6 @@ export const projects = [
         impact: "50M+ posts/day at sub-second latency · +35% sentiment accuracy",
         goal: "Turn 50M+ daily unstructured social posts into live, reliable signals for brand teams.",
         timeline: "4 Months Architecture to Global Rollout",
-        fullDescription: "A high-volume intelligence platform that ingests tens of millions of social posts every day and turns them into searchable audience insights. Domain-tuned NLP models score sentiment and entities in real time, while selective LLM summaries flag sudden narrative shifts and PR risks early.",
         challenge: "Social feeds are messy: multilingual slang, sarcasm, and sudden traffic spikes made off-the-shelf sentiment APIs both inaccurate and too expensive at scale.",
         solution: "Built a Kappa streaming pipeline with Apache Kafka and Spark Streaming feeding our own fine-tuned transformer models for high-volume scoring. Only anomalous spikes trigger LLM briefings, and everything lands in ElasticSearch for instant filtering.",
         results: [
@@ -103,7 +99,6 @@ export const projects = [
         impact: "-25% handle time · -40% transfers · +60% faster first response",
         goal: "Stop manual ticket shuffling by matching customer intent and urgency to the best available specialist.",
         timeline: "3 Months Architecture to Production",
-        fullDescription: "A routing middleware sitting between customer chat channels and distributed support teams. Each incoming message is scored for topic, complexity, and frustration in milliseconds, then sent directly to an available specialist with a short context summary.",
         challenge: "Keyword routing rules broke constantly on nuanced support requests, creating long wait queues and bouncing frustrated customers between three or four agents.",
         solution: "Shipped a two-stage FastAPI and Redis pipeline. Stage 1 classifies intent with a lightweight model; Stage 2 scores urgency and sentiment so escalated accounts jump the queue and land with the right skill group immediately.",
         results: [
@@ -127,7 +122,6 @@ export const projects = [
         impact: "Deployment cut from weeks to hours · 15+ production models",
         goal: "Give data scientists a repeatable path from notebook to monitored production without manual ops.",
         timeline: "5 Months Platform Buildout",
-        fullDescription: "An internal MLOps and evaluation setup that standardized how models get trained, tested, versioned, and rolled out. Data scientists push code and dataset specs while the platform handles validation, drift alerts, and gradual traffic cutovers.",
         challenge: "Data scientists were losing most of their week to cloud plumbing and one-off deploy scripts. Training features drifted from production features, and stale models sat untouched for months.",
         solution: "Built a Kubernetes-backed pipeline with Terraform, Airflow, and MLflow. Added a central Feature Store so training and serving read identical logic, plus automated drift checks and regression gates before any new model takes live traffic.",
         results: [
@@ -151,7 +145,6 @@ export const projects = [
         impact: "<200ms end-to-end latency · 50k+ events/sec · Zero downtime",
         goal: "Give engineering and product teams live visibility into traffic health without polling lag.",
         timeline: "3 Months Architecture to Production",
-        fullDescription: "An internal operational dashboard tracking service health, throughput, and business metrics as events happen. Statistical anomaly checks highlight sudden drops or error spikes before customers notice.",
         challenge: "Our old polling dashboard bogged down above 10k events per second, leaving teams blind for several minutes right when launch traffic spiked.",
         solution: "Rewrote the stream consumer in Golang to handle high concurrency cleanly, stored windowed rollups in a write-heavy time-series database, and streamed compact WebSocket updates straight to a React and D3 frontend.",
         results: [
@@ -175,7 +168,6 @@ export const projects = [
         impact: "99.99% uptime · 2x deployment frequency · Zero big-bang risk",
         goal: "Untangle slow, risky monolithic deploys without freezing feature delivery.",
         timeline: "9 Months Phased Migration",
-        fullDescription: "A nine-month migration that broke a tightly coupled 10-year monolith into cleanly bounded services. Rather than halting the roadmap for a rewrite, we extracted domains incrementally behind an API gateway once tracing and monitoring were solid.",
         challenge: "Shared tables and tangled imports meant one small bug could take down the entire platform. Teams waited in line for weekly 'big bang' releases that everyone dreaded.",
         solution: "Used the Strangler Fig pattern behind a central API Gateway. We put distributed tracing in place first, split databases along real domain ownership lines, and replaced brittle cross-module calls with asynchronous RabbitMQ events.",
         results: [
@@ -199,7 +191,6 @@ export const projects = [
         impact: "-50% PR review time · 95% pre-deploy vulnerability catch rate",
         goal: "Keep code quality and security steady as team size and PR volume grew.",
         timeline: "3 Months Architecture to Production",
-        fullDescription: "An internal CI verification layer that checks every pull request for style regressions, security issues, and high-risk file changes before a human reviewer even opens the diff.",
         challenge: "Manual code reviews had turned into our slowest bottleneck. Reviewers spent half their time catching routine issues while subtle bugs and vulnerable dependencies still slipped through.",
         solution: "Wired parallel static analysis, secret scanning, and CVE checks into every repo template, alongside a small ML risk model trained on our past incident history to highlight risky PRs for closer senior review.",
         results: [

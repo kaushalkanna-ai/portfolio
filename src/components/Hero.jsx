@@ -63,11 +63,11 @@ const Hero = () => {
                         SVP of Engineering &amp; Product · microDrive · Tampa, FL
                     </p>
 
-                    <h1 className="hero-title text-[36px] sm:text-5xl md:text-[64px] font-medium tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)] mb-4 sm:mb-6">
+                    <h1 className="text-[36px] sm:text-5xl md:text-[64px] font-medium tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)] mb-4 sm:mb-6">
                         Kaushal Dontula
                     </h1>
 
-                    <p className="hero-subtitle text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-normal leading-[1.6] max-w-[36rem] mb-7 sm:mb-9">
+                    <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-normal leading-[1.6] max-w-[36rem] mb-7 sm:mb-9">
                         Senior Engineering &amp; Product Executive designing production AI systems, distributed cloud platforms, and global teams across the US, Europe, and India.
                     </p>
 

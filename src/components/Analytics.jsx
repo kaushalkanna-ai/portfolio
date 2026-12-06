@@ -4,8 +4,7 @@ import ReactGA from 'react-ga4';
 
 const GA_MEASUREMENT_ID = 'G-LZ9C4FBHG8';
 
-// Event tracking functions
-export const trackEvent = (category, action, label = null, value = null) => {
+const trackEvent = (category, action, label = null, value = null) => {
     if (window.GA_INITIALIZED) {
         ReactGA.event({
             category,
@@ -14,10 +13,6 @@ export const trackEvent = (category, action, label = null, value = null) => {
             value
         });
     }
-};
-
-export const trackButtonClick = (buttonName, location = null) => {
-    trackEvent('Button', 'click', buttonName, location);
 };
 
 export const trackFormSubmission = (formName, success = true) => {

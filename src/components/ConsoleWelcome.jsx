@@ -9,17 +9,16 @@ const ConsoleWelcome = () => {
 
         const styleTitle = [
             'font-size: 16px',
-            'font-weight: bold',
+            'font-weight: 500',
             'font-family: monospace',
-            'color: #3b82f6',
-            'text-shadow: 2px 2px 0px rgba(0,0,0,0.1)',
+            'color: #60a5fa',
             'line-height: 1.2',
         ].join(';');
 
         const styleBody = [
             'font-size: 12px',
             'font-family: monospace',
-            'color: #94a3b8',
+            'color: #a3a9b8',
             'line-height: 1.5',
         ].join(';');
 

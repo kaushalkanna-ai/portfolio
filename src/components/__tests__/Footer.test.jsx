@@ -1,12 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import Footer from '../Footer';
 import { MemoryRouter } from 'react-router-dom';
-
-// Mock react-scroll Link
-vi.mock('react-scroll', () => ({
-    Link: ({ children, to }) => <a href={`#${to}`}>{children}</a>
-}));
 
 describe('Footer Component', () => {
     it('renders the footer logo and links', () => {

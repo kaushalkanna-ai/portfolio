@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link as ScrollLink } from 'react-scroll';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { Linkedin, ArrowUp } from 'lucide-react';
 
@@ -52,14 +51,16 @@ const Footer = () => {
                                 <li key={link.name}>
                                     {link.type === 'scroll' ? (
                                         location.pathname === '/' ? (
-                                            <ScrollLink
-                                                to={link.to}
-                                                smooth={true}
-                                                duration={500}
+                                            <a
+                                                href={`#${link.to}`}
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    document.getElementById(link.to)?.scrollIntoView({ behavior: 'smooth' });
+                                                }}
                                                 className="text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors duration-150 block py-0.5"
                                             >
                                                 {link.name}
-                                            </ScrollLink>
+                                            </a>
                                         ) : (
                                             <RouterLink
                                                 to={`/#${link.to}`}
