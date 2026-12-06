@@ -77,7 +77,7 @@ Senior Vice President of Engineering & Product with over a decade of hands-on sy
    - **Stack:** Python, PostgreSQL, ElasticSearch, Kafka, FastAPI
    - **Summary:** Event-driven Kafka chunking and ACL sync feeding ElasticSearch BM25 + pgvector hybrid search, strict query-time permission filtering, cross-encoder reranking, and citation verification.
 
-4. **AI-Powered Social Media Intelligence Platform** (`https://dontula.com/projects/social-media-intelligence-platform`)
+4. **Social Media Intelligence Platform** (`https://dontula.com/projects/social-media-intelligence-platform`)
    - **Impact:** 50M+ posts/day at sub-second latency · +35% sentiment accuracy
    - **Stack:** Python, LLMs & NLP, Kafka, React, AWS
    - **Summary:** Kappa streaming architecture (Kafka + Spark Streaming) feeding fine-tuned sentiment/NER transformers and selective LLM crisis briefings indexed in ElasticSearch.
