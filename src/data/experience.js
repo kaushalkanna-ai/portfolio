@@ -4,7 +4,6 @@ export const experiences = [
         company: "microDrive",
         period: "Feb 2022 – Present",
         location: "Tampa, FL",
-        flag: "🇺🇸",
         points: [
             "Designed and led our core **AI social media intelligence platform**, using **LLMs, NLP, and ML models** to pull real-time audience insights out of noisy social feeds.",
             "Set the **AI and product roadmap**, shifting older marketing tools toward predictive analytics and automated agent workflows backed by evaluation checks.",
@@ -20,7 +19,6 @@ export const experiences = [
         company: "Self-Employed",
         period: "Oct 2021 – Jan 2022",
         location: "Düsseldorf, DE",
-        flag: "🇩🇪",
         points: [
             "Took four months off for full-time parenting and relocating the family from Germany back to the US."
         ]
@@ -30,7 +28,6 @@ export const experiences = [
         company: "InfluencerDB",
         period: "May 2020 – Oct 2021",
         location: "Cologne, DE",
-        flag: "🇩🇪",
         points: [
             "Led the build and rollout of an **AI chat routing system**, using **ML classifiers and NLP** to read customer intent and send tickets straight to the right support agent.",
             "Designed **AWS (EC2, S3)** backend services and tuned heavy database queries to stay steady under peak analytical load.",
@@ -44,7 +41,6 @@ export const experiences = [
         company: "InfluencerDB",
         period: "Sep 2018 – May 2020",
         location: "Cologne, DE",
-        flag: "🇩🇪",
         points: [
             "Built backend features in **Python (Django)** and reworked database models for faster queries across large social datasets.",
             "Wrote distributed background ingestion jobs with **Celery**, **ElasticSearch**, and **PostgreSQL** to keep data pipelines moving reliably.",
@@ -56,7 +52,6 @@ export const experiences = [
         company: "Zoro Tools Europe GmbH",
         period: "Jan 2018 – Aug 2018",
         location: "Düsseldorf, DE",
-        flag: "🇩🇪",
         points: [
             "Acted as the go-to engineer for **NetSuite** configuration, custom integrations, and day-to-day operational support across Europe.",
             "Prototyped custom workflows, fields, and reporting dashboards quickly to close operational gaps as the business grew."
@@ -67,7 +62,6 @@ export const experiences = [
         company: "Stealth Startup",
         period: "Jul 2017 – Dec 2017",
         location: "Global",
-        flag: "🌐",
         points: [
             "Started an early-stage home automation company aimed at making mixed-vendor IoT setups easier for everyday homeowners."
         ]
@@ -77,7 +71,6 @@ export const experiences = [
         company: "Zoro US",
         period: "Feb 2015 – Jun 2017",
         location: "Buffalo Grove, USA",
-        flag: "🇺🇸",
         points: [
             "Built customer-facing and internal web applications using **Python**, JavaScript, HTML, CSS, and Bootstrap.",
             "Reworked relational database schemas and indexes, **cutting query times by 40%** on core pages.",
@@ -89,7 +82,6 @@ export const experiences = [
         company: "Illinois Institute of Technology",
         period: "Sep 2013 – Dec 2014",
         location: "Chicago, USA",
-        flag: "🇺🇸",
         points: [
             "Maintained departmental websites and course catalogs using **Drupal**, Site Studio, HTML, and CSS.",
             "Updated student records in **BANNER**, built departmental reports in **Cognos**, and handled incoming student inquiries."
@@ -100,7 +92,6 @@ export const experiences = [
         company: "DataMine InfoTech",
         period: "May 2012 – Jun 2013",
         location: "Bengaluru, IN",
-        flag: "🇮🇳",
         points: [
             "Built and shipped **Android** apps from initial specs and unit tests through Google Play releases.",
             "Worked closely with designers and backend developers to iron out edge cases and keep apps responsive on lower-end devices."

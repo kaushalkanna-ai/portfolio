@@ -69,7 +69,7 @@ const ContactForm = () => {
                     <div className="w-10 h-10 rounded-lg bg-[var(--raised)] border border-[var(--hairline)] flex items-center justify-center mx-auto mb-4">
                         <CheckCircle className="w-5 h-5 text-[var(--positive)]" strokeWidth={1.5} />
                     </div>
-                    <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2">Message Sent!</h3>
+                    <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2">Message sent</h3>
                     <p className="text-sm text-[var(--text-secondary)]">
                         Thanks for reaching out{submittedName ? `, ${submittedName}` : ''}. I'll get back to you soon.
                     </p>

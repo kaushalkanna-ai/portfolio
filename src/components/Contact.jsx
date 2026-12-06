@@ -25,7 +25,7 @@ const Contact = () => {
                 <div className="flex items-baseline gap-3 sm:gap-4 mb-8 md:mb-12">
                     <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">05</span>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-                        Let's Work Together
+                        Let's work together
                     </h2>
                 </div>
 

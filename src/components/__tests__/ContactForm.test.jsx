@@ -50,7 +50,7 @@ describe('ContactForm Component', () => {
 
         // Check for success message
         await waitFor(() => {
-            expect(screen.getByText(/Message Sent!/i)).toBeInTheDocument();
+            expect(screen.getByText(/Message sent/i)).toBeInTheDocument();
         });
 
         // Verify fetch call

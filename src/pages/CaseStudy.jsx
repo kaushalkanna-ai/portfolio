@@ -35,8 +35,8 @@ const CaseStudy = () => {
     if (!project) {
         return (
             <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--text-primary)] px-6">
-                <h1 className="text-3xl font-medium mb-4">Project Not Found</h1>
-                <Button href="/" variant="primary">Return Home</Button>
+                <h1 className="text-3xl font-medium mb-4">Project not found</h1>
+                <Button href="/" variant="primary">Return home</Button>
             </div>
         );
     }
@@ -59,7 +59,7 @@ const CaseStudy = () => {
                             className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
                         >
                             <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
-                            Back to Portfolio
+                            Back to portfolio
                         </Link>
                     </div>
 

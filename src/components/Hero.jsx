@@ -5,7 +5,7 @@ import Button from './Button';
 
 const Hero = () => {
     return (
-        <section className="relative lg:min-h-[88vh] w-full flex items-center bg-[var(--bg)] text-[var(--text-primary)] overflow-hidden pt-20 pb-16 lg:pt-24 lg:pb-20">
+        <section className="relative lg:h-[86vh] lg:min-h-[640px] lg:max-h-[860px] w-full flex items-center bg-[var(--bg)] text-[var(--text-primary)] overflow-hidden pt-20 pb-16 lg:pt-24 lg:pb-20">
             {/* Desktop full-bleed optical prism scene blended invisibly into #0b0d14 */}
             <div className="hidden lg:block absolute inset-0 pointer-events-none select-none">
                 <img
@@ -73,7 +73,7 @@ const Hero = () => {
 
                     <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                         <Button href="#impact" variant="primary" size="lg" className="w-full sm:w-auto">
-                            View My Work
+                            View my work
                         </Button>
                         <DownloadResumeButton variant="glass" className="w-full sm:w-auto" />
                     </div>

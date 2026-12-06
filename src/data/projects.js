@@ -83,7 +83,7 @@ export const projects = [
     {
         id: 1,
         slug: "social-media-intelligence-platform",
-        title: "AI-Powered Social Media Intelligence Platform",
+        title: "Social Media Intelligence Platform",
         description: "Real-time sentiment tracking, NLP enrichment, and trend alerts across millions of daily social posts.",
         impact: "50M+ posts/day at sub-second latency · +35% sentiment accuracy",
         goal: "Turn 50M+ daily unstructured social posts into live, reliable signals for brand teams.",

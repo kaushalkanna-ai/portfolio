@@ -41,7 +41,7 @@ const DownloadResumeButton = ({ variant = 'primary', className = '' }) => {
             onClick={handleClick}
             {...getButtonProps()}
         >
-            {variant === 'nav' ? 'Resume' : 'View Resume'}
+            {variant === 'nav' ? 'Resume' : 'View resume'}
         </Button>
     );
 };
