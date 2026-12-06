@@ -181,7 +181,7 @@ export const articles = [
             <p>Before writing prompt text or tuning retrieval, get Product, Engineering, and one or two domain SMEs together to gather 50 to 150 real scenarios: messy customer inputs, edge cases with missing permissions, ambiguous questions, and known traps.</p>
             <p>Skip vague 1-to-5 quality ratings where reviewers constantly disagree on what a "3" versus a "4" means. Binary pass/fail checks hold up much better: Did it pull from an authorized document? Did it include a verifiable citation? Did it avoid inventing numbers? Once a week, sit down together for an hour and read twenty real production traces. Almost every surprising failure you spot turns into a fresh test case.</p>
 
-            <h2>Why Evals Give You Leverage Over Vendors</h2>
+            <h2>Why Evals Protect You From Vendor Lock-In</h2>
             <blockquote>Teams without good evals stay stuck paying for last year's model out of fear. Teams with good evals switch the week a faster, cheaper model drops.</blockquote>
             <p>Model releases keep landing every couple of months. Without a trusted benchmark, testing a new model feels like a multi-week manual QA project, so teams put it off and overpay. With evals wired into CI, testing a newly released model takes an afternoon.</p>
 

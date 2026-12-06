@@ -33,7 +33,7 @@ const Hero = () => {
             </div>
 
             <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-                {/* Mobile & tablet optical prism stage — full uncropped prism above text, zero overlap */}
+                {/* Mobile & tablet optical prism stage: full uncropped prism above text, zero overlap */}
                 <div className="lg:hidden relative w-full max-w-lg mx-auto overflow-hidden">
                     <img
                         src="/images/hero-prism.webp"

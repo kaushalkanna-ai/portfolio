@@ -145,17 +145,17 @@ const CaseStudy = () => {
                         <button
                             type="button"
                             onClick={() => setIsLightboxOpen(true)}
-                            className="lg:col-span-8 group relative rounded-xl overflow-hidden border border-[var(--hairline-strong)] bg-[#eef0f5] text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                            className="lg:col-span-8 group relative rounded-xl overflow-hidden border border-[var(--hairline-strong)] bg-[#10131c] text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                             aria-label={`Expand ${project.title} architecture diagram`}
                         >
-                            <div className="p-3 sm:p-6 md:p-8 flex items-center justify-center bg-[#eef0f5] min-h-[220px] sm:min-h-[360px]">
+                            <div className="p-3 sm:p-6 md:p-8 flex items-center justify-center bg-[#10131c] min-h-[220px] sm:min-h-[360px]">
                                 <img
                                     src={project.image}
                                     alt={`${project.title} architecture diagram`}
-                                    className="w-full h-auto object-contain mix-blend-multiply"
+                                    className="w-full h-auto object-contain invert hue-rotate-180 contrast-[1.08] brightness-[0.92] mix-blend-lighten"
                                 />
                             </div>
-                            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0b0d14]/85 text-[#eef0f5] text-xs font-mono">
+                            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--surface)] border border-[var(--hairline-strong)] text-[var(--text-primary)] text-xs font-mono">
                                 <ZoomIn className="w-3.5 h-3.5" strokeWidth={1.5} />
                                 Zoom
                             </span>
@@ -244,7 +244,7 @@ const CaseStudy = () => {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.18 }}
                         onClick={() => setIsLightboxOpen(false)}
-                        className="fixed inset-0 z-[90] bg-[#0b0d14]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+                        className="fixed inset-0 z-[90] bg-[#0b0d14]/94 flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
                         role="dialog"
                         aria-modal="true"
                         aria-label={`${project.title} diagram preview`}
@@ -259,12 +259,12 @@ const CaseStudy = () => {
                         </button>
                         <div
                             onClick={(e) => e.stopPropagation()}
-                            className="bg-white rounded-2xl p-4 sm:p-6 max-w-4xl w-full max-h-[88vh] flex items-center justify-center cursor-default overflow-auto"
+                            className="bg-[#10131c] border border-[var(--hairline-strong)] rounded-2xl p-4 sm:p-6 max-w-4xl w-full max-h-[88vh] flex items-center justify-center cursor-default overflow-auto"
                         >
                             <img
                                 src={project.image}
                                 alt={`${project.title} architecture diagram enlarged`}
-                                className="max-h-[80vh] w-auto object-contain"
+                                className="max-h-[80vh] w-auto object-contain invert hue-rotate-180 contrast-[1.08] brightness-[0.92] mix-blend-lighten"
                             />
                         </div>
                     </motion.div>

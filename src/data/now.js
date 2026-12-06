@@ -1,13 +1,10 @@
-import { Code, BookOpen, Headphones, Crosshair } from 'lucide-react';
-
 export const nowData = {
     updated: "November 19, 2026",
     location: "Tampa, FL",
     sections: [
         {
             id: "focus",
-            title: "Current Focus",
-            icon: Crosshair,
+            title: "Current focus",
             items: [
                 {
                     text: "Getting multi-agent workflows ready for strict production SLAs at microDrive.",
@@ -21,8 +18,7 @@ export const nowData = {
         },
         {
             id: "learning",
-            title: "Learning & Exploring",
-            icon: Code,
+            title: "Learning & exploring",
             items: [
                 {
                     text: "Model Context Protocol (MCP) and context management.",
@@ -37,7 +33,6 @@ export const nowData = {
         {
             id: "reading",
             title: "Reading",
-            icon: BookOpen,
             items: [
                 {
                     text: "AI Engineering",
@@ -52,7 +47,6 @@ export const nowData = {
         {
             id: "listening",
             title: "Listening",
-            icon: Headphones,
             items: [
                 {
                     text: "Latent Space Podcast",

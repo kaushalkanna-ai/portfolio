@@ -37,12 +37,19 @@
         font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
         font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         font-weight: 500;
     }
 
-    code, pre, .font-mono {
+    code,
+    pre,
+    .font-mono {
         font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
@@ -52,6 +59,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
         *,
         *::before,
         *::after {
@@ -80,6 +88,11 @@
 }
 
 @keyframes spin-orbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }

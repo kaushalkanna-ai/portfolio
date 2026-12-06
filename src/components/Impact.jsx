@@ -30,7 +30,7 @@ const Impact = () => {
                         </p>
                     </div>
 
-                    {/* Segmented Tab Control — full-width touch targets on mobile, compact on sm+ */}
+                    {/* Segmented Tab Control: full-width touch targets on mobile, compact on sm+ */}
                     <div className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex p-1 rounded-[10px] bg-[var(--surface)] border border-[var(--hairline-strong)]">
                         <button
                             type="button"
@@ -73,11 +73,11 @@ const Impact = () => {
                                     key={project.slug}
                                     className="group flex flex-col bg-[var(--surface)] border border-[var(--hairline)] hover:border-[var(--hairline-strong)] rounded-xl overflow-hidden transition-colors duration-150"
                                 >
-                                    <div className="p-4 bg-[#eef0f5] border-b border-[var(--hairline)] aspect-[16/10] flex items-center justify-center overflow-hidden">
+                                    <div className="p-4 bg-[#10131c] border-b border-[var(--hairline)] aspect-[16/10] flex items-center justify-center overflow-hidden">
                                         <img
                                             src={project.image}
                                             alt={`${project.title} architecture diagram`}
-                                            className="w-full h-full object-contain mix-blend-multiply"
+                                            className="w-full h-full object-contain invert hue-rotate-180 contrast-[1.08] brightness-[0.92] mix-blend-lighten"
                                             loading="lazy"
                                         />
                                     </div>

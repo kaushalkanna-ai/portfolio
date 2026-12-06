@@ -60,7 +60,7 @@ const Navbar = () => {
             data-scrolled={scrolled ? 'true' : 'false'}
             className={`fixed top-0 left-0 w-full z-50 border-b transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 scrolled || isOpen
-                    ? 'bg-[var(--bg)]/95 backdrop-blur-md border-[var(--hairline)]'
+                    ? 'bg-[var(--bg)] border-[var(--hairline)]'
                     : 'bg-transparent border-transparent'
             }`}
         >
@@ -119,13 +119,13 @@ const Navbar = () => {
             {isOpen && (
                 <>
                     <div
-                        className="md:hidden fixed inset-0 top-16 bg-[#0b0d14]/70 backdrop-blur-[2px] -z-10"
+                        className="md:hidden fixed inset-0 top-16 bg-[#0b0d14]/80 -z-10"
                         onClick={() => setIsOpen(false)}
                         aria-hidden="true"
                     />
                     <div
                         id="mobile-menu"
-                        className="md:hidden bg-[var(--surface)] border-t border-[var(--hairline)] shadow-2xl"
+                        className="md:hidden bg-[var(--surface)] border-t border-b border-[var(--hairline-strong)]"
                     >
                         <ul className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
                             {NAV_ITEMS.map((item) => (
