@@ -31,7 +31,7 @@ describe('NotFound Page', () => {
         );
 
         expect(screen.getByText(/404/i)).toBeInTheDocument();
-        expect(screen.getByText(/Lost in Space/i)).toBeInTheDocument();
+        expect(screen.getByText(/Page not found/i)).toBeInTheDocument();
     });
 
     it('renders link to home', () => {
@@ -41,7 +41,7 @@ describe('NotFound Page', () => {
                 </MemoryRouter>
         );
 
-        const homeLink = screen.getByRole('link', { name: /Return to Mission Control/i });
+        const homeLink = screen.getByRole('link', { name: /Return home/i });
         expect(homeLink).toBeInTheDocument();
         expect(homeLink).toHaveAttribute('href', '/');
     });

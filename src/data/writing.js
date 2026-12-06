@@ -10,8 +10,6 @@ export const articles = [
         slug: "ai-unit-economics-saas-margins",
         tags: ["Strategy", "FinOps", "AI"],
         icon: TrendingUp,
-        link: "#",
-        color: "from-emerald-500 to-cyan-600",
         keyTakeaways: [
             "Variable token spend turns model routing into a real P&L decision.",
             "Pure seat-based pricing breaks down once automated workflows do more of the work.",
@@ -46,8 +44,6 @@ export const articles = [
         slug: "autonomous-agents-in-production",
         tags: ["Agentic AI", "Architecture", "Evals"],
         icon: Bot,
-        link: "#",
-        color: "from-cyan-500 to-blue-600",
         keyTakeaways: [
             "Every tool call needs timeouts, step caps, and idempotency just like any distributed service.",
             "Keep workflow state in deterministic code and limit models to bounded reasoning steps.",
@@ -87,8 +83,6 @@ export const articles = [
         slug: "ai-native-product-roadmaps",
         tags: ["Product Strategy", "AI", "UX"],
         icon: Compass,
-        link: "#",
-        color: "from-indigo-500 to-purple-600",
         keyTakeaways: [
             "Adding a chat drawer to an existing CRUD screen forces users to do the prompting work.",
             "Better AI features run in the background on real events and surface exceptions for review.",
@@ -126,8 +120,6 @@ export const articles = [
         slug: "platform-engineering-ai-era",
         tags: ["Platform", "DevEx", "Leadership"],
         icon: Layers,
-        link: "#",
-        color: "from-emerald-500 to-teal-500",
         keyTakeaways: [
             "Code generation sped up dramatically, making review and verification the main delivery bottleneck.",
             "Clean golden paths and typed contracts help both new hires and coding agents stay accurate.",
@@ -164,8 +156,6 @@ export const articles = [
         slug: "eval-driven-product-development",
         tags: ["Evals", "Product", "Governance"],
         icon: ShieldCheck,
-        link: "#",
-        color: "from-blue-600 to-indigo-500",
         keyTakeaways: [
             "Testing five prompts by hand breaks down as soon as real customer traffic arrives.",
             "PMs and domain experts need to co-write failure cases and pass/fail rubrics with engineering.",
@@ -198,8 +188,6 @@ export const articles = [
         slug: "scaling-engineering-teams",
         tags: ["Leadership", "Scaling", "Culture"],
         icon: Users,
-        link: "#",
-        color: "from-violet-500 to-fuchsia-500",
         keyTakeaways: [
             "Around 15 to 20 engineers, informal word-of-mouth stops working and written RFCs become mandatory.",
             "Hire for systems judgment and perspective the team is missing, not carbon copies of early hires.",
@@ -233,8 +221,6 @@ export const articles = [
         slug: "roi-technical-debt",
         tags: ["Strategy", "Tech Debt", "Management"],
         icon: Zap,
-        link: "#",
-        color: "from-amber-500 to-orange-500",
         keyTakeaways: [
             "Taking on short-term debt to hit a real market window is fine if you schedule repayment.",
             "Frame cleanup work around outage risk and delivery speed, not code aesthetics.",
@@ -270,8 +256,6 @@ export const articles = [
         slug: "microservices-retrospective",
         tags: ["Architecture", "Microservices", "Cloud"],
         icon: Cloud,
-        link: "#",
-        color: "from-sky-500 to-indigo-500",
         keyTakeaways: [
             "Microservices solve team coordination and scaling differences, not messy code.",
             "Splitting too early creates a distributed monolith: network hops without true independence.",
@@ -309,8 +293,6 @@ export const articles = [
         slug: "ai-production-strategies",
         tags: ["AI", "LLM", "Engineering"],
         icon: Code,
-        link: "#",
-        color: "from-rose-500 to-pink-500",
         keyTakeaways: [
             "Getting an AI demo working takes an afternoon; hitting enterprise latency and accuracy takes real systems work.",
             "Stream responses early, cache aggressively, and route simple work to smaller models.",

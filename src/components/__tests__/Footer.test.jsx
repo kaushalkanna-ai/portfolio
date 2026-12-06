@@ -17,7 +17,7 @@ describe('Footer Component', () => {
         );
 
         expect(screen.getByText('dontula')).toBeInTheDocument();
-        expect(screen.getByText(/Architecting scalable AI & Cloud solutions/i)).toBeInTheDocument();
+        expect(screen.getByText(/Designing production AI systems/i)).toBeInTheDocument();
 
         // Check for navigation links
         expect(screen.getByText('About')).toBeInTheDocument();

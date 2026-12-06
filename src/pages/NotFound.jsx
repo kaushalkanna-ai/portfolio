@@ -27,13 +27,13 @@ const NotFound = () => {
                     404
                 </h1>
                 <h2 className="text-xl font-medium text-[var(--text-primary)] mb-3">
-                    Lost in Space?
+                    Page not found
                 </h2>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-8">
-                    The page you requested does not exist on this portfolio. Head back to the start to browse case studies and essays.
+                    The page you requested does not exist on this site. Head back to the home page to browse case studies and essays.
                 </p>
                 <Button href="/" variant="primary" size="lg" icon={Home}>
-                    Return to Mission Control
+                    Return home
                 </Button>
             </div>
         </div>

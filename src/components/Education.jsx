@@ -26,7 +26,7 @@ const Education = () => {
                             </p>
                         </div>
 
-                        <div className="p-6">
+                        <div className="p-5 sm:p-6">
                             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                                 <h3 className="text-base font-medium text-[var(--text-primary)]">
                                     Bachelor of Technology, Information Technology
@@ -38,7 +38,7 @@ const Education = () => {
                             </p>
                         </div>
 
-                        <div className="p-6">
+                        <div className="p-5 sm:p-6">
                             <div className="text-xs font-mono text-[var(--text-muted)] mb-2">
                                 Specialized coursework
                             </div>
@@ -49,7 +49,7 @@ const Education = () => {
                     </div>
 
                     {/* Volunteering */}
-                    <div className="md:col-span-5 bg-[var(--surface)] border border-[var(--hairline)] rounded-xl p-6 flex flex-col justify-between">
+                    <div className="md:col-span-5 bg-[var(--surface)] border border-[var(--hairline)] rounded-xl p-5 sm:p-6 flex flex-col justify-between">
                         <div>
                             <div className="text-xs font-mono text-[var(--text-muted)] mb-4">
                                 Community &amp; volunteering

@@ -31,7 +31,7 @@ const Footer = () => {
                             dontula
                         </div>
                         <p className="text-sm text-[var(--text-secondary)] mb-6 max-w-sm leading-relaxed">
-                            Architecting scalable AI &amp; Cloud solutions. Leading engineering teams and building practical, reliable software products.
+                            Designing production AI systems, distributed cloud platforms, and global engineering teams.
                         </p>
                         <a
                             href="https://www.linkedin.com/in/kaushaldontula/"

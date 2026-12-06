@@ -22,9 +22,6 @@ export const projects = [
         ],
         tech: ["Python", "MCP", "LangGraph", "Redis", "OpenTelemetry"],
         image: "/images/agent-orchestration.webp",
-        link: "#",
-        repo: "#",
-        color: "from-cyan-500 to-blue-600"
     },
     {
         id: 8,
@@ -49,9 +46,6 @@ export const projects = [
         ],
         tech: ["Golang", "Redis", "vLLM", "Kubernetes", "OpenTelemetry"],
         image: "/images/llm-gateway.webp",
-        link: "#",
-        repo: "#",
-        color: "from-amber-500 to-orange-600"
     },
     {
         id: 9,
@@ -76,9 +70,6 @@ export const projects = [
         ],
         tech: ["Python", "PostgreSQL", "ElasticSearch", "Kafka", "FastAPI"],
         image: "/images/hybrid-rag.webp",
-        link: "#",
-        repo: "#",
-        color: "from-violet-500 to-indigo-600"
     },
     {
         id: 1,
@@ -103,9 +94,6 @@ export const projects = [
         ],
         tech: ["Python", "LLMs & NLP", "Kafka", "React", "AWS"],
         image: "/images/social-media.webp",
-        link: "#",
-        repo: "#",
-        color: "from-blue-500 to-cyan-500"
     },
     {
         id: 2,
@@ -130,9 +118,6 @@ export const projects = [
         ],
         tech: ["Python", "FastAPI", "NLP & ML", "Redis", "Docker"],
         image: "/images/chat-routing.webp",
-        link: "#",
-        repo: "#",
-        color: "from-emerald-500 to-teal-500"
     },
     {
         id: 3,
@@ -157,9 +142,6 @@ export const projects = [
         ],
         tech: ["Python", "Kubernetes", "Airflow", "MLflow", "Terraform"],
         image: "/images/ml-pipeline.webp",
-        link: "#",
-        repo: "#",
-        color: "from-purple-500 to-pink-500"
     },
     {
         id: 4,
@@ -184,9 +166,6 @@ export const projects = [
         ],
         tech: ["Golang", "React", "D3.js", "InfluxDB", "WebSocket"],
         image: "/images/real-time-analytics.webp",
-        link: "#",
-        repo: "#",
-        color: "from-orange-500 to-red-500"
     },
     {
         id: 5,
@@ -211,9 +190,6 @@ export const projects = [
         ],
         tech: ["Java", "Spring Boot", "Docker", "PostgreSQL", "RabbitMQ"],
         image: "/images/microservices.webp",
-        link: "#",
-        repo: "#",
-        color: "from-indigo-500 to-blue-500"
     },
     {
         id: 6,
@@ -238,8 +214,5 @@ export const projects = [
         ],
         tech: ["Python", "CI/CD", "SonarQube", "Docker", "DevSecOps"],
         image: "/images/code-quality.webp",
-        link: "#",
-        repo: "#",
-        color: "from-slate-700 to-gray-600"
     }
 ];
