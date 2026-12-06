@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import NotFound from '../NotFound';
 import { MemoryRouter } from 'react-router-dom';
-import { ThemeProvider } from '../../context/ThemeContext';
 
 // Mock SEO component
 vi.mock('../../components/SEO', () => ({
@@ -26,11 +25,9 @@ vi.mock('react-ga4', () => ({
 describe('NotFound Page', () => {
     it('renders 404 message', () => {
         render(
-            <ThemeProvider>
                 <MemoryRouter>
                     <NotFound />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         expect(screen.getByText(/404/i)).toBeInTheDocument();
@@ -39,11 +36,9 @@ describe('NotFound Page', () => {
 
     it('renders link to home', () => {
         render(
-            <ThemeProvider>
                 <MemoryRouter>
                     <NotFound />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         const homeLink = screen.getByRole('link', { name: /Return to Mission Control/i });

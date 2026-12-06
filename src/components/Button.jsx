@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
+const MotionLink = typeof motion.create === 'function' ? motion.create(Link) : Link;
+
 const Button = ({
     children,
     variant = 'primary',
@@ -49,7 +51,6 @@ const Button = ({
 
     if (href) {
         if (href.startsWith('/') && !props.target) {
-            const MotionLink = motion.create(Link);
             return (
                 <MotionLink to={href} className={combinedClassName} {...animationProps} {...props}>
                     {content}

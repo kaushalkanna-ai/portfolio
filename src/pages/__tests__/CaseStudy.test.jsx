@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import CaseStudy from '../CaseStudy';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { ThemeProvider } from '../../context/ThemeContext';
 import { projects } from '../../data/projects';
 
 // Mock SEO component to avoid Helmet issues
@@ -15,13 +14,11 @@ describe('CaseStudy Page', () => {
         const project = projects[0];
 
         render(
-            <ThemeProvider>
                 <MemoryRouter initialEntries={[`/projects/${project.slug}`]}>
                     <Routes>
                         <Route path="/projects/:slug" element={<CaseStudy />} />
                     </Routes>
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         expect(screen.getByRole('heading', { level: 1, name: project.title })).toBeInTheDocument();
@@ -33,13 +30,11 @@ describe('CaseStudy Page', () => {
 
     it('renders "Project Not Found" for invalid slug', () => {
         render(
-            <ThemeProvider>
                 <MemoryRouter initialEntries={['/projects/invalid-slug']}>
                     <Routes>
                         <Route path="/projects/:slug" element={<CaseStudy />} />
                     </Routes>
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         expect(screen.getByText(/Project Not Found/i)).toBeInTheDocument();

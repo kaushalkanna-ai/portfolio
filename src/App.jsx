@@ -2,7 +2,6 @@ import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import { LazyMotion, domAnimation, AnimatePresence, motion } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { ThemeProvider } from './context/ThemeContext';
 import { detectPerformance } from './utils/performanceDetection';
 
 import Navbar from './components/Navbar';
@@ -30,23 +29,32 @@ const ScrollProgress = () => {
   const progressRef = useRef(null);
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
-    });
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    const raf = (time) => {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    };
+    let lenis = null;
+    let rafId = null;
 
-    requestAnimationFrame(raf);
+    if (!prefersReducedMotion) {
+      lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        direction: 'vertical',
+        gestureDirection: 'vertical',
+        smooth: true,
+        mouseMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+      });
+
+      const raf = (time) => {
+        lenis.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+
+      rafId = requestAnimationFrame(raf);
+    }
 
     let requestRunning = false;
 
@@ -67,7 +75,8 @@ const ScrollProgress = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
-      lenis.destroy();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (lenis) lenis.destroy();
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
@@ -217,22 +226,20 @@ const AnimatedRoutes = () => {
 function App() {
   return (
     <HelmetProvider>
-      <ThemeProvider>
-        <LazyMotion features={domAnimation}>
-          <Router>
-            <Analytics />
-            <ConsoleWelcome />
-            <div className="bg-[var(--bg)] min-h-screen text-[var(--text-primary)] transition-colors duration-200">
-              <ScrollProgress />
-              <Navbar />
-              <main>
-                <AnimatedRoutes />
-              </main>
-              <Footer />
-            </div>
-          </Router>
-        </LazyMotion>
-      </ThemeProvider>
+      <LazyMotion features={domAnimation}>
+        <Router>
+          <Analytics />
+          <ConsoleWelcome />
+          <div className="bg-[var(--bg)] min-h-screen text-[var(--text-primary)]">
+            <ScrollProgress />
+            <Navbar />
+            <main>
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+          </div>
+        </Router>
+      </LazyMotion>
     </HelmetProvider>
   );
 }

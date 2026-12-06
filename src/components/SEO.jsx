@@ -21,8 +21,7 @@ const SEO = ({ title, description, image, url, type = 'website' }) => {
         "url": siteUrl,
         "image": metaImage,
         "sameAs": [
-            "https://www.linkedin.com/in/kaushaldontula/",
-            "https://github.com/kaushalkanna-ai"
+            "https://www.linkedin.com/in/kaushaldontula/"
         ],
         "knowsAbout": [
             "Agentic AI",

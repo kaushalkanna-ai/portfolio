@@ -1,14 +1,11 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import Contact from '../Contact';
-import { ThemeProvider } from '../../context/ThemeContext';
 
 describe('Contact Component', () => {
     it('renders heading, direct email copy button, and LinkedIn link', () => {
         render(
-            <ThemeProvider>
                 <Contact />
-            </ThemeProvider>
         );
 
         expect(screen.getByText(/Let's Work Together/i)).toBeInTheDocument();
@@ -26,9 +23,7 @@ describe('Contact Component', () => {
         });
 
         render(
-            <ThemeProvider>
                 <Contact />
-            </ThemeProvider>
         );
 
         const copyButton = screen.getByRole('button', { name: /Copy email address/i });

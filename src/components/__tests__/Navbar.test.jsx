@@ -1,17 +1,14 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import Navbar from '../Navbar';
-import { ThemeProvider } from '../../context/ThemeContext';
 import { MemoryRouter } from 'react-router-dom';
 
 describe('Navbar Component', () => {
     it('renders the logo and navigation items', () => {
         render(
-            <ThemeProvider>
                 <MemoryRouter>
                     <Navbar />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         expect(screen.getByText(/dontula/i)).toBeInTheDocument();
@@ -24,11 +21,9 @@ describe('Navbar Component', () => {
 
     it('toggles mobile menu when hamburger is clicked', () => {
         render(
-            <ThemeProvider>
                 <MemoryRouter>
                     <Navbar />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         const menuButton = screen.getByLabelText('Toggle menu');
@@ -44,11 +39,9 @@ describe('Navbar Component', () => {
 
     it('updates appearance on scroll', () => {
         render(
-            <ThemeProvider>
                 <MemoryRouter>
                     <Navbar />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         const nav = screen.getByRole('navigation');
@@ -61,11 +54,9 @@ describe('Navbar Component', () => {
 
     it('scrolls to top when logo is clicked', () => {
         render(
-            <ThemeProvider>
                 <MemoryRouter>
                     <Navbar />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         const logo = screen.getByText(/dontula/i);
@@ -76,11 +67,9 @@ describe('Navbar Component', () => {
     it('handles mobile menu link clicks and scrolling', () => {
         vi.useFakeTimers();
         render(
-            <ThemeProvider>
                 <MemoryRouter initialEntries={['/']}>
                     <Navbar />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         const menuButton = screen.getByLabelText('Toggle menu');
@@ -111,11 +100,9 @@ describe('Navbar Component', () => {
         vi.useFakeTimers();
 
         render(
-            <ThemeProvider>
                 <MemoryRouter initialEntries={['/#about']}>
                     <Navbar />
                 </MemoryRouter>
-            </ThemeProvider>
         );
 
         const menuButton = screen.getByLabelText(/Toggle menu/i);

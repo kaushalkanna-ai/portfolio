@@ -1,7 +1,6 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import ContactForm from '../ContactForm';
-import { ThemeProvider } from '../../context/ThemeContext';
 
 // Mock fetch
 const fetchMock = vi.fn();
@@ -14,9 +13,7 @@ describe('ContactForm Component', () => {
 
     it('renders form inputs', () => {
         render(
-            <ThemeProvider>
                 <ContactForm />
-            </ThemeProvider>
         );
 
         expect(screen.getByLabelText(/Name/i)).toBeInTheDocument();
@@ -32,9 +29,7 @@ describe('ContactForm Component', () => {
         });
 
         render(
-            <ThemeProvider>
                 <ContactForm />
-            </ThemeProvider>
         );
 
         // Fill out form
@@ -78,9 +73,7 @@ describe('ContactForm Component', () => {
         });
 
         render(
-            <ThemeProvider>
                 <ContactForm />
-            </ThemeProvider>
         );
 
         fireEvent.change(screen.getByLabelText(/Name/i), { target: { value: 'John Doe' } });
@@ -98,9 +91,7 @@ describe('ContactForm Component', () => {
         fetchMock.mockRejectedValueOnce(new Error('Network error'));
 
         render(
-            <ThemeProvider>
                 <ContactForm />
-            </ThemeProvider>
         );
 
         fireEvent.change(screen.getByLabelText(/Name/i), { target: { value: 'John Doe' } });
