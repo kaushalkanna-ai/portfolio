@@ -1,1 +1,0 @@
-import{j as e}from"./animations-DQmKJtWy.js";import"./vendor-qkC6yhPU.js";const t=({message:s="Loading"})=>e.jsxs("div",{className:"flex flex-col items-center justify-center min-h-[60vh] w-full bg-[var(--bg)]",children:[e.jsx("div",{className:"loader-core"}),e.jsx("p",{className:"loading-text font-mono",children:s})]});export{t as default};
